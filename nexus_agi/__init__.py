@@ -4,6 +4,7 @@ from .experience_grounded_self_model import ExperienceGroundedSelfModel, SelfMod
 from .governed_capability_router import CapabilityError, GovernedCapabilityRouter
 from .supervised_service import ServiceConfig, ServiceLoopError, SupervisedServiceLoop
 from .directory_catalog import DirectoryCatalog, DirectoryError, OFFICIAL_SEEDS_URL
+from .directory_refresh_service import DirectoryRefreshService
 
 __all__ = [
     "ExperienceGroundedSelfModel",
@@ -16,4 +17,5 @@ __all__ = [
     "DirectoryCatalog",
     "DirectoryError",
     "OFFICIAL_SEEDS_URL",
+    "DirectoryRefreshService",
 ]
