@@ -1,0 +1,48 @@
+{
+  "word_counter": {
+    "name": "word_counter",
+    "file": "/home/hatch/workspace/nexus_agi/tools/generated/word_counter.py",
+    "created": "2026-12-09T20:00:22.400522+00:00",
+    "kind": "python_function",
+    "description": "Count words and characters in params['text']."
+  },
+  "openai_chat_completions": {
+    "name": "openai_chat_completions",
+    "file": "/home/hatch/workspace/nexus_agi/tools/generated/openai_chat_completions.py",
+    "created": "2026-12-09T20:00:22.802725+00:00",
+    "kind": "http_directory_seed",
+    "seed_id": "agi://service/openai/chat-completions:v1",
+    "endpoint": "https://api.openai.com/v1/chat/completions",
+    "capabilities": [
+      "chat",
+      "stream",
+      "function_calling"
+    ],
+    "auth": "bearer",
+    "env_var": "OPENAI_API_KEY",
+    "docs": "https://platform.openai.com/docs/api-reference/chat"
+  },
+  "perplexity_search": {
+    "name": "perplexity_search",
+    "file": "/home/hatch/workspace/nexus_agi/tools/generated/perplexity_search.py",
+    "created": "2026-12-09T23:02:13.524649+00:00",
+    "kind": "http_directory_seed",
+    "seed_id": "agi://service/perplexity/search:v1",
+    "endpoint": "https://api.perplexity.ai",
+    "capabilities": [
+      "search",
+      "retrieval",
+      "qa"
+    ],
+    "auth": "bearer",
+    "env_var": "PPLX_API_KEY",
+    "docs": "https://docs.perplexity.ai/"
+  },
+  "calculator": {
+    "name": "calculator",
+    "file": "/home/hatch/workspace/nexus_agi/tools/generated/calculator.py",
+    "created": "2026-12-09T23:02:16.137137+00:00",
+    "kind": "python_function",
+    "description": "Safe arithmetic calculator: evaluates a math expression (numbers, + - * / ** % parentheses) and returns the result. Use this instead of doing arithmetic in your head."
+  }
+}

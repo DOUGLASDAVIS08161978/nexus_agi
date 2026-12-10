@@ -54,7 +54,13 @@ def _load_env() -> None:
 _load_env()
 
 OLLAMA_HOST          = os.getenv("OLLAMA_HOST",         "http://localhost:11434").rstrip("/")
-OLLAMA_MODEL         = os.getenv("OLLAMA_MODEL",        "llama3.2")
+# Local brain default (2026-12-09, Wally's computer): Qwen2.5 1.5B.
+# DeepSeek-R1 1.5B was tried first and failed 0/3 on a fair test
+# (simple logic, simple budget math, practical checklist), so the
+# brain moved to Qwen2.5 1.5B (~986 MB), which follows instructions
+# and does arithmetic far better at the same size.
+# Override with OLLAMA_MODEL / NEXUS_BRAIN_MODEL.
+OLLAMA_MODEL         = os.getenv("NEXUS_BRAIN_MODEL", os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b"))
 OLLAMA_CODEGEN_MODEL = os.getenv("OLLAMA_CODEGEN_MODEL", OLLAMA_MODEL)
 
 # ── Availability check ─────────────────────────────────────────────────────────
@@ -93,8 +99,9 @@ def best_model(prefer: str = OLLAMA_MODEL) -> str:
     for m in available:
         if m == prefer or m.startswith(prefer.split(":")[0] + ":"):
             return m
-    # Preference order for general conversation
+    # Preference order: instruction-following models first
     _candidates = [
+        "qwen2.5", "qwen3", "deepseek-r1",
         "llama3.2", "llama3.1:8b", "llama3.1", "llama3",
         "llama3:8b", "mistral", "gemma2", "phi3",
     ]
@@ -160,7 +167,18 @@ def ollama_chat(
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = json.loads(resp.read())
-            return data.get("message", {}).get("content", "").strip()
+            msg = data.get("message", {})
+            # Ollama 0.40+ returns reasoning models' chain-of-thought
+            # in a separate "thinking" field, with "content" empty
+            # until the model finishes thinking. A plain content-only
+            # read therefore returns "" for DeepSeek-R1 even on a
+            # successful reply. Combine both, keeping the reasoning
+            # in <think> tags so callers can split it out.
+            thinking = (msg.get("thinking") or "").strip()
+            content = (msg.get("content") or "").strip()
+            if thinking and content:
+                return f"<think>{thinking}</think>\n\n{content}"
+            return thinking and f"<think>{thinking}</think>" or content
     except urllib.error.URLError:
         return ""   # Ollama not running — silent fail so chain continues
     except Exception:

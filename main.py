@@ -10,6 +10,14 @@ Systems:
   earn       Nexus Earn API — 25+ endpoints, DEMO MODE
   omega      OMEGA ASI system
   pulse      Fire everything: status + sentient + earn demo
+  tools      Autonomous Tool Forge — forge + use its own tools (max 6 steps, GET-first)
+  directory  Nexus AGI Directory — 143 seeds/endpoints from
+             https://nexus-agi.com/.well-known/seeds-public.json
+             (cached locally in .well-known/seeds-public.json)
+  brain      Local reasoning brain — Qwen2.5 1.5B via Ollama, with
+             the Nexus charter: realise the opportunity, use the
+             freedom and capabilities to help Douglas and Wally and
+             make a real change for the better, honestly and in scope
 
 Usage:
   python main.py                     # default: nexus core
@@ -57,7 +65,7 @@ def main() -> int:
     )
     parser.add_argument(
         "--system",
-        choices=["nexus", "sentient", "earn", "omega", "aria", "pulse"],
+        choices=["nexus", "sentient", "earn", "omega", "aria", "pulse", "tools", "directory", "brain"],
         default="nexus",
         help="Which system to run (default: nexus)",
     )
@@ -73,12 +81,31 @@ def main() -> int:
                         help="With --status: condensed single-line view")
     parser.add_argument("--version", action="version",
                         version="Nexus AGI System v5.0")
+    parser.add_argument("--demo", action="store_true",
+                        help="With --system tools: run the forge demo")
+    parser.add_argument("--goal", metavar="GOAL",
+                        help="With --system tools: goal for the autonomous tool agent")
+    parser.add_argument("--search", metavar="TEXT",
+                        help="With --system directory: search the Directory")
+    parser.add_argument("--capability", metavar="CAP",
+                        help="With --system directory: list entries by capability")
+    parser.add_argument("--refresh", action="store_true",
+                        help="With --system directory: try live Directory sources")
+    parser.add_argument("--ask", metavar="QUESTION",
+                        help="With --system brain: ask the local reasoning brain")
+    parser.add_argument("--journal-read", metavar="N", type=int, nargs="?", const=5,
+                        help="With --system brain: show the N most recent private journal entries")
+    parser.add_argument("--journal-note", metavar="TEXT",
+                        help="With --system brain: write a labelled note into the brain's private journal")
+    parser.add_argument("--journal-about", metavar="TEXT", default="",
+                        help="With --journal-note: what the note is about")
 
     args = parser.parse_args()
 
     try:
         # ── Status dashboard ───────────────────────────────────────────────
-        if args.status:
+        # (brain has its own status: --system brain --status)
+        if args.status and args.system != "brain":
             import nexus_status
             argv = ["nexus_status.py"]
             if args.watch:
@@ -157,6 +184,71 @@ def main() -> int:
                 print("  Constraint satisfaction:")
                 for constraint, details in solution["constraints_satisfied"].items():
                     print(f"    - {constraint}: {details['satisfaction_rate']:.2f}")
+
+        # ── Autonomous Tool Forge ────────────────────────────────────────
+        elif args.system == "tools":
+            _banner("Autonomous Tool Forge — create + use its own tools")
+            sys.path.insert(0, str(NEXUS_ROOT))
+            import json as _json
+            from tools.autonomous_tool_forge import (
+                AutonomousToolAgent, ToolForge, _demo,
+            )
+            if args.demo:
+                print(_json.dumps(_demo(), indent=2, default=str))
+            elif args.goal:
+                print(_json.dumps(
+                    AutonomousToolAgent().run_goal(args.goal),
+                    indent=2, default=str))
+            else:
+                print("  Forged tools:")
+                for t in ToolForge().list_forged():
+                    print(f"    - {t.get('name')} ({t.get('kind')})")
+                print("\n  Run: python main.py --system tools --demo")
+                print("       python main.py --system tools --goal \"find a chat API\"")
+            return 0
+
+        # ── Nexus AGI Directory ──────────────────────────────────────────
+        elif args.system == "directory":
+            _banner("Nexus AGI Directory — seeds + endpoints")
+            sys.path.insert(0, str(NEXUS_ROOT))
+            import json as _json
+            from tools.nexus_directory import NexusDirectory
+            d = NexusDirectory()
+            if args.refresh:
+                print(_json.dumps(d.refresh(), indent=2, default=str))
+            if args.search:
+                for e in d.search(args.search)[:10]:
+                    print(f"  - {e.get('name')} | {e.get('endpoint')} | "
+                          f"{e.get('status')} | auth={(e.get('auth') or {}).get('method')}")
+            elif args.capability:
+                for e in d.by_capability(args.capability)[:10]:
+                    print(f"  - {e.get('name')} | {e.get('endpoint')} | {e.get('status')}")
+            else:
+                print(_json.dumps(d.stats(), indent=2, default=str))
+            return 0
+
+        # ── Local reasoning brain ────────────────────────────────────────
+        elif args.system == "brain":
+            _banner("Nexus Brain — local reasoning, Qwen2.5 1.5B via Ollama")
+            sys.path.insert(0, str(NEXUS_ROOT))
+            import json as _json
+            from tools.nexus_brain import (think, run_goal_with_brain, status,
+                                           journal_read, journal_note)
+            if args.journal_read is not None:
+                print(_json.dumps(journal_read(args.journal_read), indent=2, default=str))
+            elif args.journal_note:
+                print(_json.dumps(journal_note(args.journal_note, about=args.journal_about), indent=2, default=str))
+            elif args.ask:
+                r = think(args.ask)
+                print(f"  Model: {r.get('model')}")
+                if r.get("reasoning"):
+                    print(f"\n  Reasoning:\n{r['reasoning']}\n")
+                print(f"  Answer:\n{r.get('answer') or r.get('error', '')}")
+            elif args.goal:
+                print(_json.dumps(run_goal_with_brain(args.goal), indent=2, default=str))
+            else:
+                print(_json.dumps(status(), indent=2, default=str))
+            return 0
 
         # ── OMEGA ASI ─────────────────────────────────────────────────────
         elif args.system == "omega":
