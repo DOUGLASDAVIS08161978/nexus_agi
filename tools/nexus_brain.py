@@ -180,9 +180,21 @@ def ember_chat(prompt: str, system: str, model: str = EMBER_MODEL,
         body = e.read().decode("utf-8", "replace")[:500]
         raise RuntimeError(f"Ember API HTTP {e.code}: {body}")
     try:
-        return result["choices"][0]["message"]["content"] or ""
+        message = result["choices"][0]["message"]
     except (KeyError, IndexError, TypeError):
         raise RuntimeError(f"unexpected Ember reply shape: {str(result)[:500]}")
+    content = (message.get("content") or "").strip()
+    if content:
+        return content
+    # Reasoning models can spend the whole token budget thinking and
+    # return empty content. Surface what came back so it can be fixed.
+    finish = result["choices"][0].get("finish_reason")
+    usage = result.get("usage")
+    raise RuntimeError(
+        f"Ember returned empty content (finish_reason={finish}, "
+        f"usage={usage}, message keys={sorted(message.keys())}). "
+        "Try again — the brain now asks for more tokens so reasoning "
+        "does not eat the whole budget.")
 
 
 def think(prompt: str, extra_system: str = "", model: str = BRAIN_MODEL,
@@ -198,9 +210,11 @@ def think(prompt: str, extra_system: str = "", model: str = BRAIN_MODEL,
     if BRAIN_BACKEND == "ember":
         model = EMBER_MODEL
         try:
+            # Ember reasons by default and can spend 1024 tokens just
+            # thinking, returning empty content. Give it real headroom.
             raw = ember_chat(prompt, system + EMBER_CHARTER_NOTE,
                              model=model, timeout=timeout,
-                             max_tokens=max_tokens)
+                             max_tokens=max(max_tokens, 8192))
         except Exception as e:
             return {"success": False, "model": model, "backend": "ember",
                     "error": f"Ember brain call failed: {e}",
