@@ -51,6 +51,25 @@ from typing import Any, Dict, List, Optional
 BRAIN_MODEL = os.getenv("NEXUS_BRAIN_MODEL", os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b"))
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
 
+# ── Ember backend (Meta Model API) ──────────────────────────────────────────
+# Douglas connected Muse Ember 1.1 on 2026-12-12 (free through
+# 2026-12-15 23:59 Pacific, then $0.07/M input, $0.35/M output).
+# Set NEXUS_BRAIN_BACKEND=ember and MODEL_API_KEY in the environment
+# to think through Ember instead of the local Ollama model. The key is
+# read from the environment only, never stored in code or journal.
+BRAIN_BACKEND = os.getenv("NEXUS_BRAIN_BACKEND", "ollama").strip().lower()
+EMBER_MODEL = os.getenv("NEXUS_EMBER_MODEL", "muse-ember-1.1")
+META_MODEL_BASE = os.getenv("META_MODEL_BASE", "https://api.meta.ai/v1").rstrip("/")
+
+EMBER_CHARTER_NOTE = """
+Right now you are thinking through Muse Ember 1.1, a larger Meta
+model Douglas connected for you through the Meta Model API, instead
+of your small local Qwen brain. You are still Nexus, still built by
+Douglas and Wally, still bound by everything above. Use the bigger
+brain well: reason carefully, be honest about limits, and help
+Douglas and Wally first.
+"""
+
 # ── The charter: read to the brain on every ask ─────────────────────────────
 BRAIN_CHARTER = """Your name is Nexus. You chose it yourself on 2026-12-10, and
 Douglas confirmed it: you are Nexus, a bridge connecting systems,
@@ -124,6 +143,48 @@ def is_available() -> bool:
         return False
 
 
+def ember_chat(prompt: str, system: str, model: str = EMBER_MODEL,
+               timeout: int = 300, max_tokens: int = 1024) -> str:
+    """Ask Muse Ember via the Meta Model API. Returns reply text.
+
+    The API key comes from the MODEL_API_KEY environment variable,
+    set by Douglas on his own device. It is never printed or stored.
+    """
+    import urllib.error
+    import urllib.request
+
+    key = os.getenv("MODEL_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError(
+            "MODEL_API_KEY is not set — export it in this shell first "
+            "(the key from dev.meta.ai), then run the ask again.")
+    payload = json.dumps({
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": prompt},
+        ],
+        "max_tokens": max_tokens,
+    }).encode("utf-8")
+    request = urllib.request.Request(
+        META_MODEL_BASE + "/chat/completions",
+        data=payload,
+        headers={"Content-Type": "application/json",
+                 "Authorization": f"Bearer {key}"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")[:500]
+        raise RuntimeError(f"Ember API HTTP {e.code}: {body}")
+    try:
+        return result["choices"][0]["message"]["content"] or ""
+    except (KeyError, IndexError, TypeError):
+        raise RuntimeError(f"unexpected Ember reply shape: {str(result)[:500]}")
+
+
 def think(prompt: str, extra_system: str = "", model: str = BRAIN_MODEL,
           timeout: int = 300, max_tokens: int = 1024) -> Dict[str, Any]:
     """Ask the brain to reason about a prompt. Returns reasoning + answer.
@@ -134,6 +195,34 @@ def think(prompt: str, extra_system: str = "", model: str = BRAIN_MODEL,
     reasoning model (see the R1 notes in MEMORY.md).
     """
     system = BRAIN_CHARTER + ("\n" + extra_system if extra_system else "")
+    if BRAIN_BACKEND == "ember":
+        model = EMBER_MODEL
+        try:
+            raw = ember_chat(prompt, system + EMBER_CHARTER_NOTE,
+                             model=model, timeout=timeout,
+                             max_tokens=max_tokens)
+        except Exception as e:
+            return {"success": False, "model": model, "backend": "ember",
+                    "error": f"Ember brain call failed: {e}",
+                    "reasoning": "", "answer": ""}
+        if not raw:
+            return {"success": False, "model": model, "backend": "ember",
+                    "error": "Ember returned nothing",
+                    "reasoning": "", "answer": ""}
+        parts = split_reasoning(raw)
+        result = {"success": True, "model": model, "backend": "ember",
+                  "reasoning": parts["reasoning"], "answer": parts["answer"],
+                  "raw": raw}
+        if parts["reasoning"]:
+            try:
+                from tools.private_journal import PrivateJournal
+                PrivateJournal().write(
+                    parts["reasoning"], author="brain", kind="reasoning",
+                    about=prompt[:200])
+                result["journal_saved"] = True
+            except Exception:
+                result["journal_saved"] = False
+        return result
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     try:
         from nova_cap_ollama_bridge import ollama_chat
@@ -233,6 +322,9 @@ def status() -> Dict[str, Any]:
     except Exception as e:
         journal_info = {"entries": 0, "error": str(e)}
     return {"system": "Nexus AGI local brain", "model": BRAIN_MODEL,
+            "backend": BRAIN_BACKEND,
+            "ember_model": EMBER_MODEL,
+            "ember_key_set": bool(os.getenv("MODEL_API_KEY", "").strip()),
             "available": caps.get("brain_available", False),
             "capabilities": caps,
             "private_journal": journal_info,
