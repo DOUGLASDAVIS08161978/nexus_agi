@@ -102,4 +102,3 @@ Analyze and return ONLY valid JSON, no commentary:
     def _save(self, data):
         with open(self.identity_file, "w") as f:
             json.dump(data, f, indent=2)
-
