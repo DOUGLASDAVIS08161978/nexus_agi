@@ -41,7 +41,7 @@ resource "hcloud_server" "omega" {
   user_data = templatefile("${path.module}/cloud-init.yaml.tftpl", {
     omega_user     = var.omega_user
     admin_user     = var.admin_user
-    ssh_public_key = trimspace(file(var.ssh_public_key_path))
+    ssh_public_key = trimspace(file(pathexpand(var.ssh_public_key_path)))
   })
 
   labels = {
