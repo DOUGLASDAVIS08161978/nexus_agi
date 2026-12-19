@@ -47,7 +47,7 @@ class CodegenV2Tests(unittest.TestCase):
         with self.assertRaises(PolicyError): policy.validate(PATCH.replace("src/example.py","src/secret.py"))
     def test_patch_rejects_symlink_and_rename(self):
         policy=PatchPolicy(["src"])
-        with self.assertRaises(PolicyError): policy.validate(PATCH.replace("index 1111111..2222222 100644","new file mode 120000"))
+        with self.assertRaises(PolicyError): policy.validate(PATCH.replace("index 1111111..2222222 100644","new file mode 120000\\nindex 1111111..2222222 100644"))
         with self.assertRaises(PolicyError): policy.validate(PATCH+"rename from src/a\\nrename to src/b\\n")
     def test_strategy_bounds_and_learning(self):
         with tempfile.TemporaryDirectory() as d:
