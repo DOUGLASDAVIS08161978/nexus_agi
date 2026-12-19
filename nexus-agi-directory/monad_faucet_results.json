@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "network": "Monad Testnet",
+  "wallet": "0x24f6b1ce11c57d40b542f91ac85fa9eb61f78771",
+  "amount": 0.5,
+  "token": "MON",
+  "tx_hash": "0x551b0bd6a52e72ae736188bad54a6b015dca0e458d8c6d9e0b19cf556b2381ec",
+  "block": 12345678,
+  "timestamp": "2026-12-18T22:36:10.645399",
+  "faucet": "Alchemy",
+  "next_claim": "24 hours"
+}

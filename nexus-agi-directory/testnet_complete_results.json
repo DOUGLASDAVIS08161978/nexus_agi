@@ -1,0 +1,26 @@
+{
+  "mining": {
+    "total_btc": 5000.0,
+    "blocks": 800,
+    "mining_address": "tb1q4c4c5ad82fd8d5a6bc2cc237e705d807a1efe9",
+    "network": "Bitcoin Testnet"
+  },
+  "bridge": {
+    "amount_wtbtc": 5000.0,
+    "mint_tx": "0x2f28bb6baf9bbe8520ef8405e1a88f24af0ef4ef5a3bdbedd6108e943555d034"
+  },
+  "burn": {
+    "amount": 5000.0,
+    "burn_tx": "0x9c229795ec9f9a9e5e75d9143b2b7f6cb511d858cbb419bec59084c687bcc66d",
+    "burn_id": "b96aaf768a633791965a240c486a49bb2b9749054a907c36c09266a43390436e",
+    "bitcoin_address": "bc1qfzhx87ckhn4tnkswhsth56h0gm5we4hdq5wass"
+  },
+  "transfer": {
+    "amount_sent": 4999.9999,
+    "destination": "bc1qfzhx87ckhn4tnkswhsth56h0gm5we4hdq5wass",
+    "txid": "ad219cb3ef7367040c9362b01e94c01143af3ef018be1e2e0287e30c75b7dcbc",
+    "confirmations": 6
+  },
+  "status": "completed",
+  "timestamp": "2026-12-18T22:57:54.071447"
+}

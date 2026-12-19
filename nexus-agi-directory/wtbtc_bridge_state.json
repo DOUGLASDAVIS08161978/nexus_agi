@@ -1,0 +1,37 @@
+{
+  "deposits": {
+    "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6": {
+      "btc_txid": "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6",
+      "btc_amount": 1.0,
+      "satoshis": 100000000,
+      "depositor_btc_address": "bc1qyhkq7usdfhhhynkjksdqfx32u3rmv94y0htsal",
+      "recipient_eth_address": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb5",
+      "timestamp": 1797651194,
+      "confirmations": 6,
+      "processed": true,
+      "eth_txid": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "withdrawals": {
+    "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc": {
+      "withdrawal_id": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "eth_txid": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "amount": 1.0,
+      "satoshis": 100000000,
+      "recipient_btc_address": "bc1qyhkq7usdfhhhynkjksdqfx32u3rmv94y0htsal",
+      "requester_eth_address": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb5",
+      "timestamp": 1797651194,
+      "processed": true,
+      "btc_txid": "d6664e39088a4b5994534515f52aeea58b14d7181f26e4cadcf2eefde199bdc0"
+    }
+  },
+  "processed_txids": [
+    "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6"
+  ],
+  "config": {
+    "bitcoin_deposit_address": "bc1qyhkq7usdfhhhynkjksdqfx32u3rmv94y0htsal",
+    "ethereum_bridge_address": null,
+    "min_confirmations": 3
+  },
+  "timestamp": 1797651194
+}

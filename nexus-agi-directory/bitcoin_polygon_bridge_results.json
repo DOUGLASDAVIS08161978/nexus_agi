@@ -1,0 +1,45 @@
+{
+  "mining": {
+    "blocks": 10,
+    "total_btc": 62.5,
+    "address": "tb1q0ca1e6b915d8e55be087bb5844288074ed633f"
+  },
+  "bridge": {
+    "id": "b2284181574baca5d59b66bbd5dddffbc83f9cfa5d84372056356661ffab50ba",
+    "amount_btc": 1.0,
+    "amount_wbtc": 100000000.0,
+    "source_network": "Bitcoin Testnet",
+    "dest_network": "Mumbai",
+    "dest_address": "0x24f6b1ce11c57d40b542f91ac85fa9eb61f78771",
+    "status": "completed",
+    "timestamp": "2026-12-18T22:34:48.493858",
+    "steps_completed": [
+      "Lock BTC in bridge contract",
+      "Generate proof of lock",
+      "Submit proof to Polygon",
+      "Mint WBTC on Polygon",
+      "Transfer to destination"
+    ],
+    "proof": "07d27bb168d025e5ef530727857e730e8f46b51a122dce046637dbea508f0a2a",
+    "wbtc_tx_hash": "0x74479e8444208abe60c732299da4fb058b84ef266a30abeff4a5198c3de8bb38",
+    "transfer_tx_hash": "0x10bd9f1f1e3e72624e6186abf6fb14c6c6b3d23ef2e0ec6def58a19a589a5a64"
+  },
+  "mint": {
+    "token": "WBTC",
+    "amount": 100000000.0,
+    "recipient": "0x24f6b1ce11c57d40b542f91ac85fa9eb61f78771",
+    "tx_hash": "0xeeb99eb9874a9f892579f2de12f84dba2614163a9bf7744d839fd1c6c488b5b1",
+    "block_number": 12345678,
+    "timestamp": "2026-12-18T22:34:55.825714"
+  },
+  "receipt": {
+    "bridge_id": "b2284181574baca5d59b66bbd5dddffbc83f9cfa5d84372056356661ffab50ba",
+    "mint_tx": "0xeeb99eb9874a9f892579f2de12f84dba2614163a9bf7744d839fd1c6c488b5b1",
+    "burn_tx": "0xa032704d1fbe8ffb7d543cae684f2226e84560d9dee782d6309d546e56f6807e",
+    "amount": 100000000.0,
+    "timestamp": "2026-12-18T22:34:56.827975",
+    "status": "completed",
+    "signature": "40de5190f2e31c561c967bdb34b7b3a4d9e04196d7fc3a2a9484bcec21f96448"
+  },
+  "timestamp": "2026-12-18T22:34:57.829975"
+}

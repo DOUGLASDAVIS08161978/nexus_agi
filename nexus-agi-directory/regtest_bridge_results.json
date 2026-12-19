@@ -1,0 +1,24 @@
+{
+  "bitcoin_wallet": {
+    "address": "bcrt1quaz9h5zker2d7lqdjkrgkzj023ctauupk07n8g",
+    "network": "Bitcoin Regtest",
+    "amount_btc": 5100.0
+  },
+  "ethereum_wallet": {
+    "address": "0x24f6b1ce11c57d40b542f91ac85fa9eb61f78771",
+    "network": "Ethereum Mainnet",
+    "amount_wbtc": 5100.0
+  },
+  "bridge": {
+    "bridge_tx": "0xe9b372a6575bcda9eaa7801bc1b046530575292ad1f0081ef3fe05ababba07e9",
+    "block": 19350000,
+    "confirmations": 12
+  },
+  "operations": {
+    "minted": 5100.0,
+    "transferred": 5100.0
+  },
+  "backend_steps": 10,
+  "status": "completed",
+  "timestamp": "2026-12-18T23:25:11.296669"
+}
