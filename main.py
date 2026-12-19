@@ -57,7 +57,7 @@ def main() -> int:
     )
     parser.add_argument(
         "--system",
-        choices=["nexus", "sentient", "earn", "omega", "aria", "pulse"],
+        choices=["nexus", "sentient", "earn", "omega", "aria", "pulse", "codegen"],
         default="nexus",
         help="Which system to run (default: nexus)",
     )
@@ -74,7 +74,7 @@ def main() -> int:
     parser.add_argument("--version", action="version",
                         version="Nexus AGI System v5.0")
 
-    args = parser.parse_args()
+    args, passthrough = parser.parse_known_args()\n    if passthrough and args.system != "codegen":\n        parser.error("unrecognized arguments: " + " ".join(passthrough))
 
     try:
         # ── Status dashboard ───────────────────────────────────────────────
