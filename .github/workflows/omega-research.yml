@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - integration/omega-research-iteration11
+      - integration/nexus-research-iteration14
   pull_request:
     branches:
       - main
@@ -21,6 +22,6 @@ jobs:
         with:
           python-version: "3.11"
       - name: Run OMEGA research tests
-        run: python -m unittest -v omega_research.test_research_vm omega_research.test_iteration12 vendor_research.test_adapters
+        run: python -m unittest -v omega_research.test_research_vm omega_research.test_iteration12 vendor_research.test_adapters vendor_research.test_recursive_evolution
       - name: Run existing ARIA integration tests
         run: python -m unittest -v adaptive_agent.test_aria_integration
