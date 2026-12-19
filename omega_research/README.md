@@ -36,3 +36,23 @@ report = bridge.run_research_cycle()
 - No generated-code execution, shell tool, remote hardware, or automatic production deployment.
 
 All results are synthetic research diagnostics, not evidence of AGI or subjective experience.
+
+
+## Iteration 12
+
+Run the multi-regime evaluation and its tests:
+
+```bash
+python -m unittest -v omega_research.test_research_vm omega_research.test_iteration12
+python - <<'PY'
+import json
+from omega_research.iteration12 import run_iteration12
+print(json.dumps(run_iteration12(), indent=2))
+PY
+```
+
+Iteration 12 adds deterministic synthetic regimes, a feature-only mean-shift monitor,
+and a paired bootstrap interval for IID per-example error gains. Candidate selection
+still uses validation data only. Holdout outcomes are reported, not used for selection.
+The shift monitor does not detect every form of concept drift; all outputs remain
+research diagnostics and never trigger automatic deployment.
