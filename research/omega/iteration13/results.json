@@ -1,0 +1,29 @@
+{
+  "experiment": "OMEGA Iteration 13 — uncertainty-aware context inference",
+  "seed": 20261219,
+  "runs": 50,
+  "examples_per_run": {"train": 800, "validation": 400, "test": 800},
+  "training_cue_corruption": 0.1,
+  "test_cue_corruption_rates": [0.0, 0.05, 0.1, 0.2, 0.35, 0.5, 0.65],
+  "mean_test_mse": {
+    "0.0": {"global": 5.329010173622095, "hard_context": 1.0168245484089415, "adaptive": 1.1422185049499312},
+    "0.05": {"global": 5.329010173622095, "hard_context": 1.5517091313365234, "adaptive": 1.42745155335628},
+    "0.1": {"global": 5.329010173622095, "hard_context": 2.118022404793393, "adaptive": 1.7092499712671323},
+    "0.2": {"global": 5.329010173622095, "hard_context": 3.2231541055795985, "adaptive": 2.279611371896553},
+    "0.35": {"global": 5.329010173622095, "hard_context": 4.874169936325077, "adaptive": 3.150087290757556},
+    "0.5": {"global": 5.329010173622095, "hard_context": 6.494262559658546, "adaptive": 3.978545424855051},
+    "0.65": {"global": 5.329010173622095, "hard_context": 8.285377390493936, "adaptive": 4.895886105882066}
+  },
+  "adaptive_wins_vs_global": {"0.0": 50, "0.05": 50, "0.1": 50, "0.2": 50, "0.35": 50, "0.5": 50, "0.65": 41},
+  "oracle_context_mean_test_mse": 1.0168245484089415,
+  "mean_selected_adaptive_parameters": [1.25, 0.72],
+  "method": "Posterior over context plus a separate noisy cue-quality telemetry channel; quality-gated interpolation between global and contextual residual estimates.",
+  "limitations": [
+    "Synthetic four-context additive-bias task only; not a language or reasoning benchmark.",
+    "Context labels are predefined and supplied during training; semantic context discovery is not tested.",
+    "Oracle-context score is an upper-bound diagnostic, not a fair deployable baseline.",
+    "Validation conditions use 10% cue corruption; test stress conditions vary independently.",
+    "Adaptive reliability depends on an explicit independent quality telemetry signal; real systems must validate that signal and cannot assume it exists for free.",
+    "No claim of AGI, consciousness, or formal Integrated Information Theory computation."
+  ]
+}
