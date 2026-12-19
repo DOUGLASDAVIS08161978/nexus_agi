@@ -21,6 +21,6 @@ jobs:
         with:
           python-version: "3.11"
       - name: Run OMEGA research tests
-        run: python -m unittest -v omega_research.test_research_vm omega_research.test_iteration12
+        run: python -m unittest -v omega_research.test_research_vm omega_research.test_iteration12 vendor_research.test_adapters
       - name: Run existing ARIA integration tests
         run: python -m unittest -v adaptive_agent.test_aria_integration
