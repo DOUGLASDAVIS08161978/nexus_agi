@@ -28,4 +28,3 @@ The adapters are original standard-library Python. The vector index is an educat
 | Hugging Face | https://huggingface.co/datasets/Seattleyrz/CAME-Bench | MIT dataset | Partitioned long-horizon memory benchmark schema and evaluation task families | Original synthetic context-interference fixtures only; no dataset rows or benchmark code copied. |
 | Hugging Face | https://huggingface.co/datasets/leeroy-jankins/OWASP-Agentic-AI-Threats | CC-BY-SA-4.0 | Agentic threat categories | Used as a research checklist only; no dataset contents copied. |
 | Hugging Face | https://huggingface.co/sai-org/dream-rsi-circle-packing | Apache-2.0 tag | Recursive self-improvement exploration artifact | Catalogued for later review; no code or weights copied. |
-
