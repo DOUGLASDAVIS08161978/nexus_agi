@@ -18,7 +18,7 @@ class Iteration12Tests(unittest.TestCase):
 
     def test_regimes_are_reported_separately(self):
         report = run_iteration12()
-        self.assertEqual(set(report["regimes"]), {
+        self.assertFalse(report["feature_shift_checks"]["iid"]["feature_shift_detected"])\n        self.assertEqual(set(report["regimes"]), {
             "iid", "mild_target_shift", "severe_target_shift"
         })
         self.assertIn("percentile_95_interval",
