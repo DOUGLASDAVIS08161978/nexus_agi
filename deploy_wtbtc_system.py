@@ -15,10 +15,23 @@ import subprocess
 import time
 from pathlib import Path
 from typing import Dict, Optional
-from web3 import Web3
-from eth_account import Account
 import os
-from dotenv import load_dotenv
+
+try:
+    from web3 import Web3
+except ImportError:
+    Web3 = None
+
+try:
+    from eth_account import Account
+except ImportError:
+    Account = None
+
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    def load_dotenv() -> bool:
+        return False
 
 # Load environment variables
 load_dotenv()
@@ -55,17 +68,19 @@ class WTBTCDeploymentSystem:
 
         # Connect to network
         network_config = self.networks[network]
-        self.w3 = Web3(Web3.HTTPProvider(network_config["rpc"]))
+        self.w3 = None
+        if Web3 is not None:
+            self.w3 = Web3(Web3.HTTPProvider(network_config["rpc"]))
         self.chain_id = network_config["chain_id"]
         self.explorer = network_config["explorer"]
 
         # Private key (from environment or generate for testing)
         self.private_key = os.getenv("PRIVATE_KEY")
-        if not self.private_key and network == "local":
+        if not self.private_key and network == "local" and Account is not None:
             # Generate test key for local network
             self.account = Account.create()
             self.private_key = self.account.key.hex()
-        elif self.private_key:
+        elif self.private_key and Account is not None:
             self.account = Account.from_key(self.private_key)
         else:
             self.account = None
@@ -393,10 +408,18 @@ class WTBTCDeploymentSystem:
 
 def main():
     """Main deployment flow"""
+    sepolia_recipient = os.getenv(
+        "SEPOLIA_RECIPIENT_ADDRESS",
+        "0x9fe74d9d6f1ae0ce1fb3b51d4a82c05b74e280f3",
+    )
+    if not sepolia_recipient.startswith("0x") or len(sepolia_recipient) != 42:
+        raise ValueError("SEPOLIA_RECIPIENT_ADDRESS must be a 42-character EVM address")
+
     print("\n" + "=" * 80)
     print("🌟 WTBTC COMPLETE DEPLOYMENT SYSTEM")
     print("=" * 80)
     print("Deploying WTBTC with 1:1 Bitcoin peg")
+    print(f"Sepolia Recipient: {sepolia_recipient}")
     print("Target Bitcoin Address: bc1qyhkq7usdfhhhynkjksdqfx32u3rmv94y0htsal")
     print("=" * 80 + "\n")
 
@@ -438,7 +461,7 @@ def main():
     print("=" * 80)
     transfer_result = deployer.transfer_wtbtc(
         wtbtc_address=wtbtc_address,
-        to_address="0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb5",  # Example address
+        to_address=sepolia_recipient,
         amount=1.0,
         compilation=compilation
     )

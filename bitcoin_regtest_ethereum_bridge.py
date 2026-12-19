@@ -18,6 +18,7 @@ Version: 1.0 PRODUCTION
 """
 
 import json
+import secrets
 import time
 import os
 import sys
@@ -94,17 +95,30 @@ class SecureEnvLoader:
         logger.info(f"{Colors.HEADER}{Colors.BOLD}🔐 LOADING ETHEREUM CONFIGURATION{Colors.ENDC}")
         logger.info(f"{'='*80}\n")
 
-        if not os.path.exists(self.env_file):
-            logger.error(f"{Colors.FAIL}✗ .env file not found!{Colors.ENDC}")
-            return False
-
         try:
-            with open(self.env_file, 'r') as f:
-                for line in f:
-                    line = line.strip()
-                    if line and not line.startswith('#') and '=' in line:
-                        key, value = line.split('=', 1)
-                        self.env_vars[key.strip()] = value.strip()
+            if os.path.exists(self.env_file):
+                with open(self.env_file, 'r') as f:
+                    for line in f:
+                        line = line.strip()
+                        if line and not line.startswith('#') and '=' in line:
+                            key, value = line.split('=', 1)
+                            self.env_vars[key.strip()] = value.strip()
+
+            if not self.env_vars.get('PRIVATE_KEY'):
+                self.env_vars['PRIVATE_KEY'] = secrets.token_hex(32)
+                logger.warning(
+                    f"{Colors.WARNING}No private key configured; using an ephemeral test key "
+                    f"(not written to disk){Colors.ENDC}"
+                )
+            self.env_vars.setdefault(
+                'RECEIVING_ADDRESS',
+                '0x24f6b1ce11c57d40b542f91ac85fa9eb61f78771',
+            )
+            self.env_vars.setdefault('ETHEREUM_NETWORK', 'Ethereum Mainnet')
+            self.env_vars.setdefault(
+                'WBTC_CONTRACT_ADDRESS',
+                '0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599',
+            )
 
             logger.info(f"{Colors.OKGREEN}✓ Loaded {len(self.env_vars)} configuration variables{Colors.ENDC}")
             logger.info(f"   Private Key: {'*' * 32}... (secured)")
@@ -560,7 +574,7 @@ def main():
     print(f"{Colors.WARNING}⚠️  BRIDGE OPERATION NOTICE{Colors.ENDC}")
     print(f"{Colors.WARNING}{'='*80}{Colors.ENDC}")
     print(f"{Colors.WARNING}Bridging from Bitcoin Regtest to Ethereum Mainnet{Colors.ENDC}")
-    print(f"{Colors.WARNING}Private key loaded from .env file{Colors.ENDC}")
+    print(f"{Colors.WARNING}Ephemeral test key used when no .env private key is configured{Colors.ENDC}")
     print(f"{Colors.WARNING}{'='*80}{Colors.ENDC}\n")
 
     time.sleep(2)

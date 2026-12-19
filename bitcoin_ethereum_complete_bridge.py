@@ -439,11 +439,32 @@ class ComprehensiveBackend:
         logger.info(f"{Colors.HEADER}{Colors.BOLD}✍️  SIGNING COMPREHENSIVE RECEIPT (WEB3){Colors.ENDC}")
         logger.info(f"{'='*80}\n")
 
+        def sanitize(value: Any, seen: set = None) -> Any:
+            if seen is None:
+                seen = set()
+            if isinstance(value, dict):
+                if id(value) in seen:
+                    return "<circular-reference>"
+                seen.add(id(value))
+                result = {str(key): sanitize(item, seen) for key, item in value.items()}
+                seen.remove(id(value))
+                return result
+            if isinstance(value, (list, tuple)):
+                if id(value) in seen:
+                    return "<circular-reference>"
+                seen.add(id(value))
+                result = [sanitize(item, seen) for item in value]
+                seen.remove(id(value))
+                return result
+            if isinstance(value, (str, int, float, bool)) or value is None:
+                return value
+            return str(value)
+
         receipt = {
             'receipt_id': hashlib.sha256(f"receipt_{time.time()}".encode()).hexdigest(),
             'receipt_type': 'ethereum_mainnet_complete',
             'path': 'Bitcoin Mining → Sepolia → Ethereum Mainnet → Bitcoin Deposit',
-            'operations': complete_data,
+            'operations': sanitize(complete_data),
             'web3_integration': {
                 'wallet': web3_conn['wallet_type'],
                 'connection_id': web3_conn['connection_id'],

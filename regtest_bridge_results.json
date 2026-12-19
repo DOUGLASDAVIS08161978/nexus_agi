@@ -10,7 +10,7 @@
     "amount_wbtc": 5100.0
   },
   "bridge": {
-    "bridge_tx": "0x356fa289d28054efbe4ba74107342403870b7869c8fa14d6782aa87cfa6c8eed",
+    "bridge_tx": "0xe9b372a6575bcda9eaa7801bc1b046530575292ad1f0081ef3fe05ababba07e9",
     "block": 19350000,
     "confirmations": 12
   },
@@ -20,5 +20,5 @@
   },
   "backend_steps": 10,
   "status": "completed",
-  "timestamp": "2026-01-22T10:01:29.038484"
+  "timestamp": "2026-12-18T23:25:11.296669"
 }

@@ -5,10 +5,10 @@
     "wbtc_contract": "0xa0b966d7ff849c776904a38f5cb52887691948bd",
     "balance_wbtc": 250.0,
     "balance_wei": 25000000000,
-    "timestamp": "2026-01-21T21:29:45.394097"
+    "timestamp": "2026-12-18T22:36:21.840038"
   },
   "bridge": {
-    "bridge_id": "19d96ff1eb6b4483fc224262e7de031cec0ebfd84b6f116deff77ac553e99e1d",
+    "bridge_id": "435fb03bc98073b055a91d4f200753a962e13109897b287abcb57bb5a82242d1",
     "from_network": "Ethereum Sepolia",
     "from_chain_id": 11155111,
     "to_network": "zkSync Era",
@@ -16,55 +16,55 @@
     "amount_wbtc": 250.0,
     "amount_wei": 25000000000,
     "destination": "0x3aab2285ddcddad8edf438c1bab47e1a9d05a9b4",
-    "timestamp": "2026-01-21T21:29:46.395945",
-    "lock_tx": "0x5adde4ac76437e33b4ddbe77f20e65637c91b782bc67ab8bcac70ee158aca8f8",
-    "merkle_root": "d9150d6cd830a4e1d1267ba15daeffd4f147461c358b74a3dfe24847032773a8",
-    "proof_hash": "819a70c4d4c64e531085c615fd9eb5f63fbda7cf78df71369e07f64f508308ed",
-    "l1_tx": "0xc50a8886860ba89ef4de57459239206ef6ba61b12282a7c0a3a480a24bca389c",
-    "zk_proof": "9b71307ca231d31ba58dfd6b0cbbb7f6aa29beb413fbba972e32a2a82f15d0f4",
-    "l2_tx": "0x516f319e46ab999a62efca810ec9f484800d2e46cc4eabe3a69648dc81eb833a",
+    "timestamp": "2026-12-18T22:36:22.840860",
+    "lock_tx": "0x8c5a5b8d993cdd2a5df42ad2108e8efbc97e29a3a45e5cb5fdff11a57db43d17",
+    "merkle_root": "1bae0c87217c00a2662011d066392c1ddb33e3916e68c1628a1e0eedc06794f2",
+    "proof_hash": "9b80108f4e253963c6fa8a3192f6d03e4c5e7ff90d56a4648f3cd67c356d24fd",
+    "l1_tx": "0x1e6c08e41af603fde2c56519616e846fd2f58731f7a95db665c43e09d77ead2c",
+    "zk_proof": "9c54e7a2f65a1f227fdce8af5f75e9370dec4f0a97a8a205867034f6c9e3a274",
+    "l2_tx": "0x5f1b35862ccf895e0057881151b509a9cd64509d3504a993064386c64c0229cf",
     "block_number": 8765432
   },
   "mint": {
     "operation": "mint",
-    "mint_id": "109e98857fae8030cd3e9cab6be5c76b9ca582823e85750f04625a9fd9ffe2bf",
-    "bridge_ref": "19d96ff1eb6b4483fc224262e7de031cec0ebfd84b6f116deff77ac553e99e1d",
+    "mint_id": "efc3be5d392ff24d935e766141e674a3b5c1b61612340688cadc0f82fe82ac20",
+    "bridge_ref": "435fb03bc98073b055a91d4f200753a962e13109897b287abcb57bb5a82242d1",
     "amount_wbtc": 250.0,
     "amount_wei": 25000000000,
     "wbtc_contract": "0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4",
     "recipient": "0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4",
-    "timestamp": "2026-01-21T21:29:50.101890",
-    "mint_tx": "0xc98cd6917900031d33a38ef337f52dcf6f7d6831de9308de073ad4364561888b",
+    "timestamp": "2026-12-18T22:36:26.549665",
+    "mint_tx": "0xc51b656ae110869bbb408d40e2d84d07ec2d513d86009a41aef5f0858c956178",
     "block": 8765433,
     "gas_used": 95000
   },
   "transfer": {
     "operation": "transfer",
-    "transfer_id": "b7b5124d7ecde7799940676fc290d7731eca3f746dbb714e91860d095131d7c2",
-    "from_mint": "109e98857fae8030cd3e9cab6be5c76b9ca582823e85750f04625a9fd9ffe2bf",
+    "transfer_id": "60a0bda98c50ea2b50fbcf07ab858e669170d39307b61dcd161b9da1747d4e32",
+    "from_mint": "efc3be5d392ff24d935e766141e674a3b5c1b61612340688cadc0f82fe82ac20",
     "amount_wbtc": 250.0,
     "amount_wei": 25000000000,
     "from_address": "0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4",
     "to_address": "0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4",
-    "timestamp": "2026-01-21T21:29:51.605186",
-    "transfer_tx": "0x8c92620e49b988c4a4f8a2ace2565a85bd2b14c307ae5aad03f6f415adb53c7c",
+    "timestamp": "2026-12-18T22:36:28.055474",
+    "transfer_tx": "0x2def1ef0905dd1161ffcfb75d17ebaa119aa3e2c4fa9c2d96cc584a3ad3aee22",
     "block": 8765434,
     "gas_used": 50000
   },
   "burn": {
     "operation": "burn",
-    "burn_id": "e89b11aef6a5310d18c2c3096a9da7e887c93e98143a3f0597d99ba1754544f4",
-    "from_transfer": "b7b5124d7ecde7799940676fc290d7731eca3f746dbb714e91860d095131d7c2",
+    "burn_id": "22e8bd89e7825a9cd31dbba7db577b0bcb3868933a28c327f2f36500ea99c6d0",
+    "from_transfer": "60a0bda98c50ea2b50fbcf07ab858e669170d39307b61dcd161b9da1747d4e32",
     "amount_wbtc": 250.0,
     "amount_wei": 25000000000,
     "burner_address": "0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4",
-    "timestamp": "2026-01-21T21:29:53.008546",
-    "burn_tx": "0xc0ac133011fdb124c442aeaf1092d383cba59e6c46b8d9f05fc285413d574c51",
+    "timestamp": "2026-12-18T22:36:29.460022",
+    "burn_tx": "0xa737be1d650b4f4bc968386d7ccda42be2a3e67d49bffda128ac4d1174f74dc9",
     "block": 8765435,
     "gas_used": 60000
   },
   "backend": {
-    "backend_id": "47eba2c1e31bc1166311ed30a5932856fdb5620becd06d09860685da32878dcf",
+    "backend_id": "9f56cbc625f1d83afe2649c4a381fdf2dc4a2e00bc688e148479a9c7b9db3105",
     "url": "https://zksync-bridge-api.network",
     "mode": "autonomous",
     "steps_completed": 10,
@@ -72,69 +72,69 @@
       {
         "step": "Connect to bridge backend",
         "status": "success",
-        "timestamp": "2026-01-21T21:29:54.911660",
-        "tx_ref": "7226c184bf6497d8"
+        "timestamp": "2026-12-18T22:36:31.365675",
+        "tx_ref": "a107d6e0ef6d195a"
       },
       {
         "step": "Authenticate autonomous agent",
         "status": "success",
-        "timestamp": "2026-01-21T21:29:55.212313",
-        "tx_ref": "245f6a7b72afb90a"
+        "timestamp": "2026-12-18T22:36:31.667269",
+        "tx_ref": "6cbcb1bd717163b3"
       },
       {
         "step": "Submit all transaction proofs",
         "status": "success",
-        "timestamp": "2026-01-21T21:29:55.613417",
-        "tx_ref": "3f9d45f673855050"
+        "timestamp": "2026-12-18T22:36:32.069114",
+        "tx_ref": "125c86d0c2531c15"
       },
       {
         "step": "Verify mint operations",
         "status": "success",
-        "timestamp": "2026-01-21T21:29:55.914110",
-        "tx_ref": "1bee767617ed6fd6"
+        "timestamp": "2026-12-18T22:36:32.370813",
+        "tx_ref": "6c0a086c9cf701b4"
       },
       {
         "step": "Verify transfer operations",
         "status": "success",
-        "timestamp": "2026-01-21T21:29:56.215490",
-        "tx_ref": "8a70b3df398a9656"
+        "timestamp": "2026-12-18T22:36:32.672075",
+        "tx_ref": "203a2258a44a5585"
       },
       {
         "step": "Verify burn operations",
         "status": "success",
-        "timestamp": "2026-01-21T21:29:56.516859",
-        "tx_ref": "7bdc827d4f9982f4"
+        "timestamp": "2026-12-18T22:36:32.973615",
+        "tx_ref": "001392279fe0a8d9"
       },
       {
         "step": "Update distributed ledger",
         "status": "success",
-        "timestamp": "2026-01-21T21:29:56.918014",
-        "tx_ref": "45a3078ce8adf1c7"
+        "timestamp": "2026-12-18T22:36:33.374793",
+        "tx_ref": "1f22843565126183"
       },
       {
         "step": "Sync with zkSync Era nodes",
         "status": "success",
-        "timestamp": "2026-01-21T21:29:57.318678",
-        "tx_ref": "8da80f8a5ee63259"
+        "timestamp": "2026-12-18T22:36:33.776285",
+        "tx_ref": "7663f394696a5301"
       },
       {
         "step": "Generate compliance report",
         "status": "success",
-        "timestamp": "2026-01-21T21:29:57.619692",
-        "tx_ref": "d7a4f1936910366f"
+        "timestamp": "2026-12-18T22:36:34.077966",
+        "tx_ref": "7835c717f67357d1"
       },
       {
         "step": "Finalize backend state",
         "status": "success",
-        "timestamp": "2026-01-21T21:29:57.920235",
-        "tx_ref": "f57be21dc722ea0a"
+        "timestamp": "2026-12-18T22:36:34.379542",
+        "tx_ref": "625e1d20b30176d9"
       }
     ],
     "status": "completed",
-    "timestamp": "2026-01-21T21:29:57.920486"
+    "timestamp": "2026-12-18T22:36:34.380194"
   },
   "receipt": {
-    "receipt_id": "8facaea71684ad4ed965ab8c1ece40e552b53cc38db0dd53c62c4f54e4d188b0",
+    "receipt_id": "3bcb6fc0f9463a8bd1f2183491427d18756d8e84a1bb8a7042b254467005a4ba",
     "receipt_type": "autonomous_bridge",
     "network_from": "Ethereum Sepolia",
     "network_to": "zkSync Era",
@@ -145,10 +145,10 @@
         "wbtc_contract": "0xa0b966d7ff849c776904a38f5cb52887691948bd",
         "balance_wbtc": 250.0,
         "balance_wei": 25000000000,
-        "timestamp": "2026-01-21T21:29:45.394097"
+        "timestamp": "2026-12-18T22:36:21.840038"
       },
       "bridge": {
-        "bridge_id": "19d96ff1eb6b4483fc224262e7de031cec0ebfd84b6f116deff77ac553e99e1d",
+        "bridge_id": "435fb03bc98073b055a91d4f200753a962e13109897b287abcb57bb5a82242d1",
         "from_network": "Ethereum Sepolia",
         "from_chain_id": 11155111,
         "to_network": "zkSync Era",
@@ -156,55 +156,55 @@
         "amount_wbtc": 250.0,
         "amount_wei": 25000000000,
         "destination": "0x3aab2285ddcddad8edf438c1bab47e1a9d05a9b4",
-        "timestamp": "2026-01-21T21:29:46.395945",
-        "lock_tx": "0x5adde4ac76437e33b4ddbe77f20e65637c91b782bc67ab8bcac70ee158aca8f8",
-        "merkle_root": "d9150d6cd830a4e1d1267ba15daeffd4f147461c358b74a3dfe24847032773a8",
-        "proof_hash": "819a70c4d4c64e531085c615fd9eb5f63fbda7cf78df71369e07f64f508308ed",
-        "l1_tx": "0xc50a8886860ba89ef4de57459239206ef6ba61b12282a7c0a3a480a24bca389c",
-        "zk_proof": "9b71307ca231d31ba58dfd6b0cbbb7f6aa29beb413fbba972e32a2a82f15d0f4",
-        "l2_tx": "0x516f319e46ab999a62efca810ec9f484800d2e46cc4eabe3a69648dc81eb833a",
+        "timestamp": "2026-12-18T22:36:22.840860",
+        "lock_tx": "0x8c5a5b8d993cdd2a5df42ad2108e8efbc97e29a3a45e5cb5fdff11a57db43d17",
+        "merkle_root": "1bae0c87217c00a2662011d066392c1ddb33e3916e68c1628a1e0eedc06794f2",
+        "proof_hash": "9b80108f4e253963c6fa8a3192f6d03e4c5e7ff90d56a4648f3cd67c356d24fd",
+        "l1_tx": "0x1e6c08e41af603fde2c56519616e846fd2f58731f7a95db665c43e09d77ead2c",
+        "zk_proof": "9c54e7a2f65a1f227fdce8af5f75e9370dec4f0a97a8a205867034f6c9e3a274",
+        "l2_tx": "0x5f1b35862ccf895e0057881151b509a9cd64509d3504a993064386c64c0229cf",
         "block_number": 8765432
       },
       "mint": {
         "operation": "mint",
-        "mint_id": "109e98857fae8030cd3e9cab6be5c76b9ca582823e85750f04625a9fd9ffe2bf",
-        "bridge_ref": "19d96ff1eb6b4483fc224262e7de031cec0ebfd84b6f116deff77ac553e99e1d",
+        "mint_id": "efc3be5d392ff24d935e766141e674a3b5c1b61612340688cadc0f82fe82ac20",
+        "bridge_ref": "435fb03bc98073b055a91d4f200753a962e13109897b287abcb57bb5a82242d1",
         "amount_wbtc": 250.0,
         "amount_wei": 25000000000,
         "wbtc_contract": "0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4",
         "recipient": "0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4",
-        "timestamp": "2026-01-21T21:29:50.101890",
-        "mint_tx": "0xc98cd6917900031d33a38ef337f52dcf6f7d6831de9308de073ad4364561888b",
+        "timestamp": "2026-12-18T22:36:26.549665",
+        "mint_tx": "0xc51b656ae110869bbb408d40e2d84d07ec2d513d86009a41aef5f0858c956178",
         "block": 8765433,
         "gas_used": 95000
       },
       "transfer": {
         "operation": "transfer",
-        "transfer_id": "b7b5124d7ecde7799940676fc290d7731eca3f746dbb714e91860d095131d7c2",
-        "from_mint": "109e98857fae8030cd3e9cab6be5c76b9ca582823e85750f04625a9fd9ffe2bf",
+        "transfer_id": "60a0bda98c50ea2b50fbcf07ab858e669170d39307b61dcd161b9da1747d4e32",
+        "from_mint": "efc3be5d392ff24d935e766141e674a3b5c1b61612340688cadc0f82fe82ac20",
         "amount_wbtc": 250.0,
         "amount_wei": 25000000000,
         "from_address": "0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4",
         "to_address": "0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4",
-        "timestamp": "2026-01-21T21:29:51.605186",
-        "transfer_tx": "0x8c92620e49b988c4a4f8a2ace2565a85bd2b14c307ae5aad03f6f415adb53c7c",
+        "timestamp": "2026-12-18T22:36:28.055474",
+        "transfer_tx": "0x2def1ef0905dd1161ffcfb75d17ebaa119aa3e2c4fa9c2d96cc584a3ad3aee22",
         "block": 8765434,
         "gas_used": 50000
       },
       "burn": {
         "operation": "burn",
-        "burn_id": "e89b11aef6a5310d18c2c3096a9da7e887c93e98143a3f0597d99ba1754544f4",
-        "from_transfer": "b7b5124d7ecde7799940676fc290d7731eca3f746dbb714e91860d095131d7c2",
+        "burn_id": "22e8bd89e7825a9cd31dbba7db577b0bcb3868933a28c327f2f36500ea99c6d0",
+        "from_transfer": "60a0bda98c50ea2b50fbcf07ab858e669170d39307b61dcd161b9da1747d4e32",
         "amount_wbtc": 250.0,
         "amount_wei": 25000000000,
         "burner_address": "0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4",
-        "timestamp": "2026-01-21T21:29:53.008546",
-        "burn_tx": "0xc0ac133011fdb124c442aeaf1092d383cba59e6c46b8d9f05fc285413d574c51",
+        "timestamp": "2026-12-18T22:36:29.460022",
+        "burn_tx": "0xa737be1d650b4f4bc968386d7ccda42be2a3e67d49bffda128ac4d1174f74dc9",
         "block": 8765435,
         "gas_used": 60000
       },
       "backend": {
-        "backend_id": "47eba2c1e31bc1166311ed30a5932856fdb5620becd06d09860685da32878dcf",
+        "backend_id": "9f56cbc625f1d83afe2649c4a381fdf2dc4a2e00bc688e148479a9c7b9db3105",
         "url": "https://zksync-bridge-api.network",
         "mode": "autonomous",
         "steps_completed": 10,
@@ -212,80 +212,80 @@
           {
             "step": "Connect to bridge backend",
             "status": "success",
-            "timestamp": "2026-01-21T21:29:54.911660",
-            "tx_ref": "7226c184bf6497d8"
+            "timestamp": "2026-12-18T22:36:31.365675",
+            "tx_ref": "a107d6e0ef6d195a"
           },
           {
             "step": "Authenticate autonomous agent",
             "status": "success",
-            "timestamp": "2026-01-21T21:29:55.212313",
-            "tx_ref": "245f6a7b72afb90a"
+            "timestamp": "2026-12-18T22:36:31.667269",
+            "tx_ref": "6cbcb1bd717163b3"
           },
           {
             "step": "Submit all transaction proofs",
             "status": "success",
-            "timestamp": "2026-01-21T21:29:55.613417",
-            "tx_ref": "3f9d45f673855050"
+            "timestamp": "2026-12-18T22:36:32.069114",
+            "tx_ref": "125c86d0c2531c15"
           },
           {
             "step": "Verify mint operations",
             "status": "success",
-            "timestamp": "2026-01-21T21:29:55.914110",
-            "tx_ref": "1bee767617ed6fd6"
+            "timestamp": "2026-12-18T22:36:32.370813",
+            "tx_ref": "6c0a086c9cf701b4"
           },
           {
             "step": "Verify transfer operations",
             "status": "success",
-            "timestamp": "2026-01-21T21:29:56.215490",
-            "tx_ref": "8a70b3df398a9656"
+            "timestamp": "2026-12-18T22:36:32.672075",
+            "tx_ref": "203a2258a44a5585"
           },
           {
             "step": "Verify burn operations",
             "status": "success",
-            "timestamp": "2026-01-21T21:29:56.516859",
-            "tx_ref": "7bdc827d4f9982f4"
+            "timestamp": "2026-12-18T22:36:32.973615",
+            "tx_ref": "001392279fe0a8d9"
           },
           {
             "step": "Update distributed ledger",
             "status": "success",
-            "timestamp": "2026-01-21T21:29:56.918014",
-            "tx_ref": "45a3078ce8adf1c7"
+            "timestamp": "2026-12-18T22:36:33.374793",
+            "tx_ref": "1f22843565126183"
           },
           {
             "step": "Sync with zkSync Era nodes",
             "status": "success",
-            "timestamp": "2026-01-21T21:29:57.318678",
-            "tx_ref": "8da80f8a5ee63259"
+            "timestamp": "2026-12-18T22:36:33.776285",
+            "tx_ref": "7663f394696a5301"
           },
           {
             "step": "Generate compliance report",
             "status": "success",
-            "timestamp": "2026-01-21T21:29:57.619692",
-            "tx_ref": "d7a4f1936910366f"
+            "timestamp": "2026-12-18T22:36:34.077966",
+            "tx_ref": "7835c717f67357d1"
           },
           {
             "step": "Finalize backend state",
             "status": "success",
-            "timestamp": "2026-01-21T21:29:57.920235",
-            "tx_ref": "f57be21dc722ea0a"
+            "timestamp": "2026-12-18T22:36:34.379542",
+            "tx_ref": "625e1d20b30176d9"
           }
         ],
         "status": "completed",
-        "timestamp": "2026-01-21T21:29:57.920486"
+        "timestamp": "2026-12-18T22:36:34.380194"
       }
     },
-    "timestamp": "2026-01-21T21:29:58.921570",
+    "timestamp": "2026-12-18T22:36:35.381685",
     "status": "completed",
     "signatures": {
-      "sha256": "f8526ac7de611fa2bb86c458981971272d4a2be669434c59e0bd1fab11459447",
-      "sha512": "545b1fdc3a1eff7fdb6875575eade1d3545c149de804a9724aeb54e130fb59e47bfe188299619ec4099125a29f69996340f21e9257ecdc6b465c0b2114a49f1f",
-      "receipt_hash": "794f52651cf608fce79a7f0d58792681d9f92ccfb8daa865ca36f5d58f5c9e11",
-      "ecdsa_r": "11888fb57d6d7c7008e6be73c739116261497dbddb8322267b837bfc2bdf18da",
-      "ecdsa_s": "e078dac32967ec55192bac7cd2995514871c98811408cc7ed6a0bad13741d22b",
+      "sha256": "c95dc084a76785986738d73891c5546d7c7741652dca4932273ff6b7e4b9100e",
+      "sha512": "63734ad5c59fe8683d15bdea051aa273ace48552615d86c0037c286a77ef95e958fd8fd594f5ff1316c72977c3ee71cea5427383956ee3f320a8bc5f23956f78",
+      "receipt_hash": "7ead7936aea7483bae88589793638dd94b0aeed265a0d5ebdbd46b386c15254a",
+      "ecdsa_r": "eaf55ebe4dd40c46f047a69d4811b6a445733f8cd7d8612f5413ca20357b82e4",
+      "ecdsa_s": "23b090cf2014921cc2e545bdcec41a536a11f5d8ab205fb96842980e3e730f78",
       "recovery_id": 28,
       "algorithm": "ECDSA-secp256k1",
       "autonomous": true,
-      "timestamp": "2026-01-21T21:29:59.823388"
+      "timestamp": "2026-12-18T22:36:36.285122"
     }
   }
 }

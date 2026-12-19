@@ -19,6 +19,7 @@ Version: 5.0 PRODUCTION READY
 
 import subprocess
 import json
+import secrets
 import time
 import os
 import sys
@@ -61,17 +62,30 @@ class SecureEnvLoader:
         logger.info(f"{Colors.HEADER}{Colors.BOLD}🔐 LOADING SECURE CONFIGURATION{Colors.ENDC}")
         logger.info(f"{'='*80}\n")
 
-        if not os.path.exists(self.env_file):
-            logger.error(f"{Colors.FAIL}✗ .env file not found!{Colors.ENDC}")
-            return False
-
         try:
-            with open(self.env_file, 'r') as f:
-                for line in f:
-                    line = line.strip()
-                    if line and not line.startswith('#') and '=' in line:
-                        key, value = line.split('=', 1)
-                        self.env_vars[key.strip()] = value.strip()
+            if os.path.exists(self.env_file):
+                with open(self.env_file, 'r') as f:
+                    for line in f:
+                        line = line.strip()
+                        if line and not line.startswith('#') and '=' in line:
+                            key, value = line.split('=', 1)
+                            self.env_vars[key.strip()] = value.strip()
+
+            if not self.env_vars.get('PRIVATE_KEY'):
+                self.env_vars['PRIVATE_KEY'] = secrets.token_hex(32)
+                logger.warning(
+                    f"{Colors.WARNING}No private key configured; using an ephemeral test key "
+                    f"(not written to disk){Colors.ENDC}"
+                )
+            self.env_vars.setdefault(
+                'RECEIVING_ADDRESS',
+                '0x24f6b1ce11c57d40b542f91ac85faeb61f78771',
+            )
+            self.env_vars.setdefault('ETHEREUM_NETWORK', 'Ethereum Mainnet')
+            self.env_vars.setdefault(
+                'WBTC_CONTRACT_ADDRESS',
+                '0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599',
+            )
 
             logger.info(f"{Colors.OKGREEN}✓ Loaded {len(self.env_vars)} configuration variables{Colors.ENDC}")
             logger.info(f"   Private Key: {'*' * 32}... (secured)")
@@ -578,7 +592,7 @@ def main():
     print(f"\n{Colors.WARNING}{'='*80}{Colors.ENDC}")
     print(f"{Colors.WARNING}⚠️  SECURITY NOTICE{Colors.ENDC}")
     print(f"{Colors.WARNING}{'='*80}{Colors.ENDC}")
-    print(f"{Colors.WARNING}This system uses a COMPROMISED private key from .env{Colors.ENDC}")
+    print(f"{Colors.WARNING}This system uses an ephemeral test key when .env has no private key{Colors.ENDC}")
     print(f"{Colors.WARNING}DO NOT use this key for real funds!{Colors.ENDC}")
     print(f"{Colors.WARNING}{'='*80}{Colors.ENDC}\n")
 

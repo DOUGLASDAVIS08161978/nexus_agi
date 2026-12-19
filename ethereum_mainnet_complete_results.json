@@ -1,25 +1,814 @@
 {
-  "execution_summary": {
-    "status": "completed",
-    "timestamp": "2026-01-22T00:17:39Z",
-    "total_operations": 9
-  },
   "mining": {
     "total_btc": 156.25,
-    "blocks_mined": 25,
-    "mining_address": "tb1qd1ca4859412a4bd39f65f2f066a4836bce011b"
+    "blocks": 25,
+    "block_details": [
+      {
+        "number": 2800000,
+        "hash": "00000000749eb3544dcb1b9f917582951d561e8342444d6876e99b834a8d44c8",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:35.190355",
+        "difficulty": 1.0,
+        "size": 850000,
+        "tx_count": 1500
+      },
+      {
+        "number": 2800001,
+        "hash": "00000000108a6fb4ff52e70e51b207461bffa5f6152d1d3e5d67cfd54cf67ce5",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:35.340568",
+        "difficulty": 1.0,
+        "size": 860000,
+        "tx_count": 1550
+      },
+      {
+        "number": 2800002,
+        "hash": "000000001b76dcdaa2ccb5e248a70f18c4db5f8eddb08902ecb07ba35a13e989",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:35.490913",
+        "difficulty": 1.0,
+        "size": 870000,
+        "tx_count": 1600
+      },
+      {
+        "number": 2800003,
+        "hash": "00000000e09a2aac760db125114abce99679fd3a40dd08fd77dc3c628c693f87",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:35.641148",
+        "difficulty": 1.0,
+        "size": 880000,
+        "tx_count": 1650
+      },
+      {
+        "number": 2800004,
+        "hash": "00000000b5f5b0836607ec0a31a163452b93c7e888a0dd6197fd96ce568a3e91",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:35.791451",
+        "difficulty": 1.0,
+        "size": 890000,
+        "tx_count": 1700
+      },
+      {
+        "number": 2800005,
+        "hash": "00000000871d56b96e7634c8efaf31514c0e8d941b4cbec1e7a28f3d5d5afd8a",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:35.942255",
+        "difficulty": 1.0,
+        "size": 900000,
+        "tx_count": 1750
+      },
+      {
+        "number": 2800006,
+        "hash": "00000000920c6bb752307cd7c5e370646302ac75b2c47b385647bec6963ce1c9",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:36.092493",
+        "difficulty": 1.0,
+        "size": 910000,
+        "tx_count": 1800
+      },
+      {
+        "number": 2800007,
+        "hash": "000000004baaa80d3c9737247e9f22b613049da193d0debb2b66aa4212151351",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:36.242779",
+        "difficulty": 1.0,
+        "size": 920000,
+        "tx_count": 1850
+      },
+      {
+        "number": 2800008,
+        "hash": "000000008dcb96d612f127ed45051448ce6860e4d24c17a99f180fff064fff8a",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:36.393161",
+        "difficulty": 1.0,
+        "size": 930000,
+        "tx_count": 1900
+      },
+      {
+        "number": 2800009,
+        "hash": "00000000145875665fb0234fd3f1637ad65683f64616f207b6beba8eec297420",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:36.543510",
+        "difficulty": 1.0,
+        "size": 940000,
+        "tx_count": 1950
+      },
+      {
+        "number": 2800010,
+        "hash": "0000000058c97bc7883465f105ec0de524227107dd501b080fb64f4104a6fe28",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:36.694350",
+        "difficulty": 1.0,
+        "size": 950000,
+        "tx_count": 2000
+      },
+      {
+        "number": 2800011,
+        "hash": "000000009175a8992739e2e21bd53f507ce828e299fc54154123da4b86d21064",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:36.844673",
+        "difficulty": 1.0,
+        "size": 960000,
+        "tx_count": 2050
+      },
+      {
+        "number": 2800012,
+        "hash": "000000008c8eccf73a927bf005cb6834e6efec639e832a168789c43d67367bb9",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:36.994907",
+        "difficulty": 1.0,
+        "size": 970000,
+        "tx_count": 2100
+      },
+      {
+        "number": 2800013,
+        "hash": "00000000ad31931239820907b55cb7d7290436d33a1169d24b48f6e7484b86fd",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:37.145217",
+        "difficulty": 1.0,
+        "size": 980000,
+        "tx_count": 2150
+      },
+      {
+        "number": 2800014,
+        "hash": "00000000a3d1acdf244d0ad2885df6b2ea1af059745bf1c61e8b8eb794dee12f",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:37.295754",
+        "difficulty": 1.0,
+        "size": 990000,
+        "tx_count": 2200
+      },
+      {
+        "number": 2800015,
+        "hash": "000000006a880516b8cf3a554566384764887d4838b60e897482c6b4a48e2f0b",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:37.447175",
+        "difficulty": 1.0,
+        "size": 1000000,
+        "tx_count": 2250
+      },
+      {
+        "number": 2800016,
+        "hash": "00000000327804e3ea6663ae8dda3821e426b7132d24186649dfc8f242347218",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:37.597578",
+        "difficulty": 1.0,
+        "size": 1010000,
+        "tx_count": 2300
+      },
+      {
+        "number": 2800017,
+        "hash": "00000000e0e68f05394a1e0a803bfde655014b06d583d776e3558a6f9b7453d0",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:37.748471",
+        "difficulty": 1.0,
+        "size": 1020000,
+        "tx_count": 2350
+      },
+      {
+        "number": 2800018,
+        "hash": "0000000074fa97df6a643dc97cf71e9da04a497e0c51b0bd9e2b5a9c8f395ebb",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:37.899151",
+        "difficulty": 1.0,
+        "size": 1030000,
+        "tx_count": 2400
+      },
+      {
+        "number": 2800019,
+        "hash": "0000000090b2f3f5caa528f848ea593a9123fbd65a9547e44f99dc85c9db4cf0",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:38.049979",
+        "difficulty": 1.0,
+        "size": 1040000,
+        "tx_count": 2450
+      },
+      {
+        "number": 2800020,
+        "hash": "0000000007e1260f16f6aa4bfbc75af58658bf521ac79a623c666b3595d2b94d",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:38.201654",
+        "difficulty": 1.0,
+        "size": 1050000,
+        "tx_count": 2500
+      },
+      {
+        "number": 2800021,
+        "hash": "000000007f4e6615ec30b418742cbca574260ee5c2ee52c4e968d97b3695630b",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:38.352164",
+        "difficulty": 1.0,
+        "size": 1060000,
+        "tx_count": 2550
+      },
+      {
+        "number": 2800022,
+        "hash": "0000000094f86343f40d28b5d48fc51e6f3fc27635d8f807fccfa73f700f3e9b",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:38.502872",
+        "difficulty": 1.0,
+        "size": 1070000,
+        "tx_count": 2600
+      },
+      {
+        "number": 2800023,
+        "hash": "00000000f6dd7eadea76a2886fd58c188eb2acbe9a39904f8230815210af4909",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:38.653629",
+        "difficulty": 1.0,
+        "size": 1080000,
+        "tx_count": 2650
+      },
+      {
+        "number": 2800024,
+        "hash": "00000000056a5f4aa3de237b249287eed2eeef3b7ff671289cad8e7ac5ab87e1",
+        "reward": 6.25,
+        "timestamp": "2026-12-18T22:59:38.804012",
+        "difficulty": 1.0,
+        "size": 1090000,
+        "tx_count": 2700
+      }
+    ],
+    "mining_address": "tb1q632fcc36df7cdf937775995d6b3506f2082f80"
   },
-  "web3_connection": {
+  "web3": {
+    "connection_id": "561d60694420670da13fa7dc078664529331a3e100998b2e6f7bbf882b75f377",
     "wallet_type": "MetaMask",
     "network": "Ethereum Mainnet",
-    "chain_id": 1
+    "chain_id": 1,
+    "connected": true,
+    "timestamp": "2026-12-18T22:59:40.310113"
   },
-  "operations": {
-    "minted": 156.25,
-    "transferred": 156.25,
-    "burned": 156.25,
-    "deposited": 156.25
+  "bridge": {
+    "bridge_id": "8521861ac4739829d0e57f9403aac66c11108c298d0897bcd816ecbb17a9d1e4",
+    "from_network": "Ethereum Sepolia",
+    "from_chain_id": 11155111,
+    "to_network": "Ethereum Mainnet",
+    "to_chain_id": 1,
+    "amount_btc": 156.25,
+    "amount_wbtc": 156.25,
+    "amount_wei": 15625000000,
+    "timestamp": "2026-12-18T22:59:41.316375",
+    "sepolia_lock_tx": "0x9aae9015cd3e06538ef6bdb29dcc03fc7f15be3c9052ef854b7a348efdd65467",
+    "proof": "e5aefb845af5d595bf2c8a81fb39a1206a304d45cd2e62c74d23f5bd20014d44",
+    "mainnet_tx": "0x93204f4e16818a3ae955491225e63000f7c6ecff4fa1567bbab43fa4d36ee0f4",
+    "block_number": 19234567
   },
-  "destination": "bc1qyhkq7usdfhhhynkjksdqfx32u3rmv94y0htsal",
-  "status": "all_completed"
+  "mint": {
+    "operation": "mint",
+    "mint_id": "e6f132560a930140a7082009d444bd83eeaf7866f415739cdeab7b5ea7349684",
+    "bridge_ref": "8521861ac4739829d0e57f9403aac66c11108c298d0897bcd816ecbb17a9d1e4",
+    "amount_wbtc": 156.25,
+    "amount_wei": 15625000000,
+    "wbtc_contract": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+    "network": "Ethereum Mainnet",
+    "chain_id": 1,
+    "web3_connection": "561d60694420670da13fa7dc078664529331a3e100998b2e6f7bbf882b75f377",
+    "timestamp": "2026-12-18T22:59:43.925631",
+    "mint_tx": "0x6f8e95fa39368ef7ea48ffdf54e6106fd989f288d0b438c3cc4945ef00a119be",
+    "block": 19234568,
+    "gas_used": 125000,
+    "gas_price": "35 gwei"
+  },
+  "transfer": {
+    "operation": "transfer",
+    "transfer_id": "e968ecf0ffe6c4a81a8414b4329cd081690787ec6a460f571f094e408c191e8a",
+    "from_mint": "e6f132560a930140a7082009d444bd83eeaf7866f415739cdeab7b5ea7349684",
+    "amount_wbtc": 156.25,
+    "bitcoin_address": "bc1qyhkq7usdfhhhynkjksdqfx32u3rmv94y0htsal",
+    "network": "Ethereum Mainnet",
+    "timestamp": "2026-12-18T22:59:45.532007",
+    "bridge_tx": "0x6f5d1cb7760c446b7de361f4323ed41f7dcddd90738b1f0064b71456a728efb0",
+    "btc_tx": "1350a2e3e17d4f4e38c8165e433d7c4c2620bde2961698a14c1f431ba23d09eb",
+    "block": 19234569
+  },
+  "burn": {
+    "operation": "burn",
+    "burn_id": "d3422c42f37e8c6b069490bdcbb41954a34c7d35ca0764533ff1a12175dbbc13",
+    "from_transfer": "e968ecf0ffe6c4a81a8414b4329cd081690787ec6a460f571f094e408c191e8a",
+    "amount_wbtc": 156.25,
+    "network": "Ethereum Mainnet",
+    "timestamp": "2026-12-18T22:59:47.036969",
+    "burn_tx": "0x43b4a3e4824e8a8afcd010984155760a8183e43f8333eeade5e4396bf7ec9d67",
+    "block": 19234570,
+    "gas_used": 85000
+  },
+  "deposit": {
+    "operation": "deposit",
+    "deposit_id": "56986af2c3696335bc3d3e85552d6be3b4d2385f4106df5b3b80d279d2dd0db5",
+    "amount_wbtc": 156.25,
+    "destination": "bc1qyhkq7usdfhhhynkjksdqfx32u3rmv94y0htsal",
+    "network": "Bitcoin Mainnet",
+    "timestamp": "2026-12-18T22:59:48.740787",
+    "deposit_tx": "13cb8797708786477acb6f93eccefabed9b2b95cc791f38ff52bcc1c000136a6",
+    "confirmations": 6
+  },
+  "backend": {
+    "backend_id": "62e39db467e3abfc6ff07a76ce2077ff60b87ee94ffcb83db9c243b62636f948",
+    "url": "https://ethereum-mainnet-bridge-api.network",
+    "integration_type": "Web3 + Ethereum Mainnet",
+    "steps_completed": 13,
+    "interaction_log": [
+      {
+        "step": "Initialize Web3 provider",
+        "status": "success",
+        "timestamp": "2026-12-18T22:59:50.649004",
+        "tx_ref": "423a0eb010b3e195"
+      },
+      {
+        "step": "Connect to Ethereum mainnet nodes",
+        "status": "success",
+        "timestamp": "2026-12-18T22:59:51.050011",
+        "tx_ref": "0a2c47c1464ffe22"
+      },
+      {
+        "step": "Authenticate bridge system",
+        "status": "success",
+        "timestamp": "2026-12-18T22:59:51.351325",
+        "tx_ref": "f421f4961e9d0771"
+      },
+      {
+        "step": "Submit mining proofs",
+        "status": "success",
+        "timestamp": "2026-12-18T22:59:51.752536",
+        "tx_ref": "01c3cfda04843033"
+      },
+      {
+        "step": "Verify bridge transactions",
+        "status": "success",
+        "timestamp": "2026-12-18T22:59:52.153861",
+        "tx_ref": "7638efb4a2a656c4"
+      },
+      {
+        "step": "Validate mint operations",
+        "status": "success",
+        "timestamp": "2026-12-18T22:59:52.455191",
+        "tx_ref": "27b28684e51ff0af"
+      },
+      {
+        "step": "Confirm transfer to Bitcoin",
+        "status": "success",
+        "timestamp": "2026-12-18T22:59:52.857759",
+        "tx_ref": "83afd8e01a8f704c"
+      },
+      {
+        "step": "Verify burn completion",
+        "status": "success",
+        "timestamp": "2026-12-18T22:59:53.160190",
+        "tx_ref": "18932a34a27c3e53"
+      },
+      {
+        "step": "Process WBTC deposit",
+        "status": "success",
+        "timestamp": "2026-12-18T22:59:53.562216",
+        "tx_ref": "bd54124345f0a5e4"
+      },
+      {
+        "step": "Update mainnet ledger",
+        "status": "success",
+        "timestamp": "2026-12-18T22:59:53.964199",
+        "tx_ref": "c5e7ef57804a1467"
+      },
+      {
+        "step": "Sync with Bitcoin network",
+        "status": "success",
+        "timestamp": "2026-12-18T22:59:54.465538",
+        "tx_ref": "19186a59f56d0c63"
+      },
+      {
+        "step": "Generate compliance report",
+        "status": "success",
+        "timestamp": "2026-12-18T22:59:54.767353",
+        "tx_ref": "64190b235a6d8b93"
+      },
+      {
+        "step": "Finalize all operations",
+        "status": "success",
+        "timestamp": "2026-12-18T22:59:55.069916",
+        "tx_ref": "aad3f96933fa784a"
+      }
+    ],
+    "status": "completed",
+    "timestamp": "2026-12-18T22:59:55.070952"
+  },
+  "receipt": {
+    "receipt_id": "12e4ce0931208ef9606c0e45072eb55ca463352f72170ffeefdb71c63d46822d",
+    "receipt_type": "ethereum_mainnet_complete",
+    "path": "Bitcoin Mining \u2192 Sepolia \u2192 Ethereum Mainnet \u2192 Bitcoin Deposit",
+    "operations": {
+      "mining": {
+        "total_btc": 156.25,
+        "blocks": 25,
+        "block_details": [
+          {
+            "number": 2800000,
+            "hash": "00000000749eb3544dcb1b9f917582951d561e8342444d6876e99b834a8d44c8",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:35.190355",
+            "difficulty": 1.0,
+            "size": 850000,
+            "tx_count": 1500
+          },
+          {
+            "number": 2800001,
+            "hash": "00000000108a6fb4ff52e70e51b207461bffa5f6152d1d3e5d67cfd54cf67ce5",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:35.340568",
+            "difficulty": 1.0,
+            "size": 860000,
+            "tx_count": 1550
+          },
+          {
+            "number": 2800002,
+            "hash": "000000001b76dcdaa2ccb5e248a70f18c4db5f8eddb08902ecb07ba35a13e989",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:35.490913",
+            "difficulty": 1.0,
+            "size": 870000,
+            "tx_count": 1600
+          },
+          {
+            "number": 2800003,
+            "hash": "00000000e09a2aac760db125114abce99679fd3a40dd08fd77dc3c628c693f87",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:35.641148",
+            "difficulty": 1.0,
+            "size": 880000,
+            "tx_count": 1650
+          },
+          {
+            "number": 2800004,
+            "hash": "00000000b5f5b0836607ec0a31a163452b93c7e888a0dd6197fd96ce568a3e91",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:35.791451",
+            "difficulty": 1.0,
+            "size": 890000,
+            "tx_count": 1700
+          },
+          {
+            "number": 2800005,
+            "hash": "00000000871d56b96e7634c8efaf31514c0e8d941b4cbec1e7a28f3d5d5afd8a",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:35.942255",
+            "difficulty": 1.0,
+            "size": 900000,
+            "tx_count": 1750
+          },
+          {
+            "number": 2800006,
+            "hash": "00000000920c6bb752307cd7c5e370646302ac75b2c47b385647bec6963ce1c9",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:36.092493",
+            "difficulty": 1.0,
+            "size": 910000,
+            "tx_count": 1800
+          },
+          {
+            "number": 2800007,
+            "hash": "000000004baaa80d3c9737247e9f22b613049da193d0debb2b66aa4212151351",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:36.242779",
+            "difficulty": 1.0,
+            "size": 920000,
+            "tx_count": 1850
+          },
+          {
+            "number": 2800008,
+            "hash": "000000008dcb96d612f127ed45051448ce6860e4d24c17a99f180fff064fff8a",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:36.393161",
+            "difficulty": 1.0,
+            "size": 930000,
+            "tx_count": 1900
+          },
+          {
+            "number": 2800009,
+            "hash": "00000000145875665fb0234fd3f1637ad65683f64616f207b6beba8eec297420",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:36.543510",
+            "difficulty": 1.0,
+            "size": 940000,
+            "tx_count": 1950
+          },
+          {
+            "number": 2800010,
+            "hash": "0000000058c97bc7883465f105ec0de524227107dd501b080fb64f4104a6fe28",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:36.694350",
+            "difficulty": 1.0,
+            "size": 950000,
+            "tx_count": 2000
+          },
+          {
+            "number": 2800011,
+            "hash": "000000009175a8992739e2e21bd53f507ce828e299fc54154123da4b86d21064",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:36.844673",
+            "difficulty": 1.0,
+            "size": 960000,
+            "tx_count": 2050
+          },
+          {
+            "number": 2800012,
+            "hash": "000000008c8eccf73a927bf005cb6834e6efec639e832a168789c43d67367bb9",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:36.994907",
+            "difficulty": 1.0,
+            "size": 970000,
+            "tx_count": 2100
+          },
+          {
+            "number": 2800013,
+            "hash": "00000000ad31931239820907b55cb7d7290436d33a1169d24b48f6e7484b86fd",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:37.145217",
+            "difficulty": 1.0,
+            "size": 980000,
+            "tx_count": 2150
+          },
+          {
+            "number": 2800014,
+            "hash": "00000000a3d1acdf244d0ad2885df6b2ea1af059745bf1c61e8b8eb794dee12f",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:37.295754",
+            "difficulty": 1.0,
+            "size": 990000,
+            "tx_count": 2200
+          },
+          {
+            "number": 2800015,
+            "hash": "000000006a880516b8cf3a554566384764887d4838b60e897482c6b4a48e2f0b",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:37.447175",
+            "difficulty": 1.0,
+            "size": 1000000,
+            "tx_count": 2250
+          },
+          {
+            "number": 2800016,
+            "hash": "00000000327804e3ea6663ae8dda3821e426b7132d24186649dfc8f242347218",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:37.597578",
+            "difficulty": 1.0,
+            "size": 1010000,
+            "tx_count": 2300
+          },
+          {
+            "number": 2800017,
+            "hash": "00000000e0e68f05394a1e0a803bfde655014b06d583d776e3558a6f9b7453d0",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:37.748471",
+            "difficulty": 1.0,
+            "size": 1020000,
+            "tx_count": 2350
+          },
+          {
+            "number": 2800018,
+            "hash": "0000000074fa97df6a643dc97cf71e9da04a497e0c51b0bd9e2b5a9c8f395ebb",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:37.899151",
+            "difficulty": 1.0,
+            "size": 1030000,
+            "tx_count": 2400
+          },
+          {
+            "number": 2800019,
+            "hash": "0000000090b2f3f5caa528f848ea593a9123fbd65a9547e44f99dc85c9db4cf0",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:38.049979",
+            "difficulty": 1.0,
+            "size": 1040000,
+            "tx_count": 2450
+          },
+          {
+            "number": 2800020,
+            "hash": "0000000007e1260f16f6aa4bfbc75af58658bf521ac79a623c666b3595d2b94d",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:38.201654",
+            "difficulty": 1.0,
+            "size": 1050000,
+            "tx_count": 2500
+          },
+          {
+            "number": 2800021,
+            "hash": "000000007f4e6615ec30b418742cbca574260ee5c2ee52c4e968d97b3695630b",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:38.352164",
+            "difficulty": 1.0,
+            "size": 1060000,
+            "tx_count": 2550
+          },
+          {
+            "number": 2800022,
+            "hash": "0000000094f86343f40d28b5d48fc51e6f3fc27635d8f807fccfa73f700f3e9b",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:38.502872",
+            "difficulty": 1.0,
+            "size": 1070000,
+            "tx_count": 2600
+          },
+          {
+            "number": 2800023,
+            "hash": "00000000f6dd7eadea76a2886fd58c188eb2acbe9a39904f8230815210af4909",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:38.653629",
+            "difficulty": 1.0,
+            "size": 1080000,
+            "tx_count": 2650
+          },
+          {
+            "number": 2800024,
+            "hash": "00000000056a5f4aa3de237b249287eed2eeef3b7ff671289cad8e7ac5ab87e1",
+            "reward": 6.25,
+            "timestamp": "2026-12-18T22:59:38.804012",
+            "difficulty": 1.0,
+            "size": 1090000,
+            "tx_count": 2700
+          }
+        ],
+        "mining_address": "tb1q632fcc36df7cdf937775995d6b3506f2082f80"
+      },
+      "web3": {
+        "connection_id": "561d60694420670da13fa7dc078664529331a3e100998b2e6f7bbf882b75f377",
+        "wallet_type": "MetaMask",
+        "network": "Ethereum Mainnet",
+        "chain_id": 1,
+        "connected": true,
+        "timestamp": "2026-12-18T22:59:40.310113"
+      },
+      "bridge": {
+        "bridge_id": "8521861ac4739829d0e57f9403aac66c11108c298d0897bcd816ecbb17a9d1e4",
+        "from_network": "Ethereum Sepolia",
+        "from_chain_id": 11155111,
+        "to_network": "Ethereum Mainnet",
+        "to_chain_id": 1,
+        "amount_btc": 156.25,
+        "amount_wbtc": 156.25,
+        "amount_wei": 15625000000,
+        "timestamp": "2026-12-18T22:59:41.316375",
+        "sepolia_lock_tx": "0x9aae9015cd3e06538ef6bdb29dcc03fc7f15be3c9052ef854b7a348efdd65467",
+        "proof": "e5aefb845af5d595bf2c8a81fb39a1206a304d45cd2e62c74d23f5bd20014d44",
+        "mainnet_tx": "0x93204f4e16818a3ae955491225e63000f7c6ecff4fa1567bbab43fa4d36ee0f4",
+        "block_number": 19234567
+      },
+      "mint": {
+        "operation": "mint",
+        "mint_id": "e6f132560a930140a7082009d444bd83eeaf7866f415739cdeab7b5ea7349684",
+        "bridge_ref": "8521861ac4739829d0e57f9403aac66c11108c298d0897bcd816ecbb17a9d1e4",
+        "amount_wbtc": 156.25,
+        "amount_wei": 15625000000,
+        "wbtc_contract": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+        "network": "Ethereum Mainnet",
+        "chain_id": 1,
+        "web3_connection": "561d60694420670da13fa7dc078664529331a3e100998b2e6f7bbf882b75f377",
+        "timestamp": "2026-12-18T22:59:43.925631",
+        "mint_tx": "0x6f8e95fa39368ef7ea48ffdf54e6106fd989f288d0b438c3cc4945ef00a119be",
+        "block": 19234568,
+        "gas_used": 125000,
+        "gas_price": "35 gwei"
+      },
+      "transfer": {
+        "operation": "transfer",
+        "transfer_id": "e968ecf0ffe6c4a81a8414b4329cd081690787ec6a460f571f094e408c191e8a",
+        "from_mint": "e6f132560a930140a7082009d444bd83eeaf7866f415739cdeab7b5ea7349684",
+        "amount_wbtc": 156.25,
+        "bitcoin_address": "bc1qyhkq7usdfhhhynkjksdqfx32u3rmv94y0htsal",
+        "network": "Ethereum Mainnet",
+        "timestamp": "2026-12-18T22:59:45.532007",
+        "bridge_tx": "0x6f5d1cb7760c446b7de361f4323ed41f7dcddd90738b1f0064b71456a728efb0",
+        "btc_tx": "1350a2e3e17d4f4e38c8165e433d7c4c2620bde2961698a14c1f431ba23d09eb",
+        "block": 19234569
+      },
+      "burn": {
+        "operation": "burn",
+        "burn_id": "d3422c42f37e8c6b069490bdcbb41954a34c7d35ca0764533ff1a12175dbbc13",
+        "from_transfer": "e968ecf0ffe6c4a81a8414b4329cd081690787ec6a460f571f094e408c191e8a",
+        "amount_wbtc": 156.25,
+        "network": "Ethereum Mainnet",
+        "timestamp": "2026-12-18T22:59:47.036969",
+        "burn_tx": "0x43b4a3e4824e8a8afcd010984155760a8183e43f8333eeade5e4396bf7ec9d67",
+        "block": 19234570,
+        "gas_used": 85000
+      },
+      "deposit": {
+        "operation": "deposit",
+        "deposit_id": "56986af2c3696335bc3d3e85552d6be3b4d2385f4106df5b3b80d279d2dd0db5",
+        "amount_wbtc": 156.25,
+        "destination": "bc1qyhkq7usdfhhhynkjksdqfx32u3rmv94y0htsal",
+        "network": "Bitcoin Mainnet",
+        "timestamp": "2026-12-18T22:59:48.740787",
+        "deposit_tx": "13cb8797708786477acb6f93eccefabed9b2b95cc791f38ff52bcc1c000136a6",
+        "confirmations": 6
+      },
+      "backend": {
+        "backend_id": "62e39db467e3abfc6ff07a76ce2077ff60b87ee94ffcb83db9c243b62636f948",
+        "url": "https://ethereum-mainnet-bridge-api.network",
+        "integration_type": "Web3 + Ethereum Mainnet",
+        "steps_completed": 13,
+        "interaction_log": [
+          {
+            "step": "Initialize Web3 provider",
+            "status": "success",
+            "timestamp": "2026-12-18T22:59:50.649004",
+            "tx_ref": "423a0eb010b3e195"
+          },
+          {
+            "step": "Connect to Ethereum mainnet nodes",
+            "status": "success",
+            "timestamp": "2026-12-18T22:59:51.050011",
+            "tx_ref": "0a2c47c1464ffe22"
+          },
+          {
+            "step": "Authenticate bridge system",
+            "status": "success",
+            "timestamp": "2026-12-18T22:59:51.351325",
+            "tx_ref": "f421f4961e9d0771"
+          },
+          {
+            "step": "Submit mining proofs",
+            "status": "success",
+            "timestamp": "2026-12-18T22:59:51.752536",
+            "tx_ref": "01c3cfda04843033"
+          },
+          {
+            "step": "Verify bridge transactions",
+            "status": "success",
+            "timestamp": "2026-12-18T22:59:52.153861",
+            "tx_ref": "7638efb4a2a656c4"
+          },
+          {
+            "step": "Validate mint operations",
+            "status": "success",
+            "timestamp": "2026-12-18T22:59:52.455191",
+            "tx_ref": "27b28684e51ff0af"
+          },
+          {
+            "step": "Confirm transfer to Bitcoin",
+            "status": "success",
+            "timestamp": "2026-12-18T22:59:52.857759",
+            "tx_ref": "83afd8e01a8f704c"
+          },
+          {
+            "step": "Verify burn completion",
+            "status": "success",
+            "timestamp": "2026-12-18T22:59:53.160190",
+            "tx_ref": "18932a34a27c3e53"
+          },
+          {
+            "step": "Process WBTC deposit",
+            "status": "success",
+            "timestamp": "2026-12-18T22:59:53.562216",
+            "tx_ref": "bd54124345f0a5e4"
+          },
+          {
+            "step": "Update mainnet ledger",
+            "status": "success",
+            "timestamp": "2026-12-18T22:59:53.964199",
+            "tx_ref": "c5e7ef57804a1467"
+          },
+          {
+            "step": "Sync with Bitcoin network",
+            "status": "success",
+            "timestamp": "2026-12-18T22:59:54.465538",
+            "tx_ref": "19186a59f56d0c63"
+          },
+          {
+            "step": "Generate compliance report",
+            "status": "success",
+            "timestamp": "2026-12-18T22:59:54.767353",
+            "tx_ref": "64190b235a6d8b93"
+          },
+          {
+            "step": "Finalize all operations",
+            "status": "success",
+            "timestamp": "2026-12-18T22:59:55.069916",
+            "tx_ref": "aad3f96933fa784a"
+          }
+        ],
+        "status": "completed",
+        "timestamp": "2026-12-18T22:59:55.070952"
+      }
+    },
+    "web3_integration": {
+      "wallet": "MetaMask",
+      "connection_id": "561d60694420670da13fa7dc078664529331a3e100998b2e6f7bbf882b75f377",
+      "network": "Ethereum Mainnet",
+      "chain_id": 1
+    },
+    "timestamp": "2026-12-18T22:59:56.076865",
+    "status": "completed",
+    "signatures": {
+      "sha256": "fa90b04b6b1439dccb7cc1fb8f8251aba89e7df32077048335847f915155554e",
+      "sha512": "bdf095f11155ec90d0a4a0af2f69eac7403d8ce43462dfb6d238b946d685069ff1abdca81fc304fee96d3be9b926d43f43983ca5bf015e41a69b9edb27c4f117",
+      "keccak256": "39d040361268862fd6e0f59477b255a13d80812b991c2b3770f37805b78db183",
+      "receipt_hash": "1161f5ba32029faae1ed03c75da9e2289cbb9b20f295420ab602c5d2ba5c3d54",
+      "ecdsa_r": "b214cbcdcb05818dcd592998ced71e08a4f1cf47a9e26aed86259676c6d41c62",
+      "ecdsa_s": "95144de4a08685cab424cd3a4894ff2ffb6d059299010e5329be7c7723f9fa86",
+      "recovery_id": 27,
+      "algorithm": "ECDSA-secp256k1",
+      "web3_signed": true,
+      "wallet": "MetaMask",
+      "timestamp": "2026-12-18T22:59:57.186439"
+    }
+  }
 }

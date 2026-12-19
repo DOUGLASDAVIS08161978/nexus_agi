@@ -4,14 +4,14 @@
   "bitcoin_address": "bc1qyhkq7usdfhhhynkjksdqfx32u3rmv94y0htsal",
   "contracts": {
     "WTBTC": {
-      "contract": "WTBTC_Enhanced",
+      "contract": "WTBTC",
       "address": "0xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "network": "sepolia",
       "chain_id": 11155111,
-      "deployer": "0x24F6B1ce11C57d40B542f91AC85fA9eB61f78771",
+      "deployer": "0x0",
       "tx_hash": "0x1111111111111111111111111111111111111111111111111111111111111111",
       "block_number": 1000000,
-      "timestamp": 1769335618,
+      "timestamp": 1797656061,
       "explorer_url": "https://sepolia.etherscan.io/address/0xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "gas_used": 2500000,
       "status": "success"
@@ -21,10 +21,10 @@
       "address": "0xBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
       "network": "sepolia",
       "chain_id": 11155111,
-      "deployer": "0x24F6B1ce11C57d40B542f91AC85fA9eB61f78771",
+      "deployer": "0x0",
       "tx_hash": "0x1111111111111111111111111111111111111111111111111111111111111111",
       "block_number": 1000000,
-      "timestamp": 1769335618,
+      "timestamp": 1797656061,
       "explorer_url": "https://sepolia.etherscan.io/address/0xBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
       "gas_used": 2500000,
       "status": "success"
@@ -40,31 +40,30 @@
       "bitcoinAddress": "bc1qyhkq7usdfhhhynkjksdqfx32u3rmv94y0htsal",
       "paused": false
     },
-    "peg_ratio": 1.0,
-    "balance": 100000000
+    "peg_ratio": 1.0
   },
   "transfers": [
     {
       "success": true,
-      "from": "0x24F6B1ce11C57d40B542f91AC85fA9eB61f78771",
-      "to": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb5",
+      "from": "0x0",
+      "to": "0x9fe74d9d6f1ae0ce1fb3b51d4a82c05b74e280f3",
       "amount": 1.0,
       "amount_units": 100000000,
       "tx_hash": "0x2222222222222222222222222222222222222222222222222222222222222222",
-      "timestamp": 1769335618
+      "timestamp": 1797656061
     }
   ],
   "burns": [
     {
       "success": true,
-      "burner": "0x24F6B1ce11C57d40B542f91AC85fA9eB61f78771",
+      "burner": "0x0",
       "amount": 1.0,
       "amount_units": 100000000,
       "btc_address": "bc1qyhkq7usdfhhhynkjksdqfx32u3rmv94y0htsal",
       "burn_id": "0x3333333333333333333333333333333333333333333333333333333333333333",
       "tx_hash": "0x4444444444444444444444444444444444444444444444444444444444444444",
-      "timestamp": 1769335618
+      "timestamp": 1797656061
     }
   ],
-  "timestamp": 1769335618
+  "timestamp": 1797656061
 }
