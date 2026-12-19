@@ -14,7 +14,7 @@ class FakeSandbox:
     def __init__(self,results): self.results=list(results); self.commands=[]
     def run(self,tree,argv): self.commands.append(list(argv)); return self.results.pop(0)
 class FakeGenerator:
-    def generate(self,task,strategy,memory): return [Candidate("c1",strategy.id,PATCH)]
+    def generate(self,task,strategy,memory,context): return [Candidate("c1",strategy.id,PATCH)]
 class FakeReviewer:
     def review(self,task,candidate): return {"verdict":"concerns","severity":"high","findings":["edge case"],"test_gaps":[]}
 class FakeEvaluator:
@@ -74,9 +74,16 @@ class CodegenV2Tests(unittest.TestCase):
             with self.assertRaises(ValueError): evaluator.evaluate(repo,Candidate("d","s",PATCH),["pytest"],["pytest"])
     def test_peer_review_is_recorded_but_never_auto_promotes(self):
         with tempfile.TemporaryDirectory() as d:
+            repo=Path(d)/"repo"; repo.mkdir()
+            subprocess.run(["git","init","-q"],cwd=repo,check=True)
+            subprocess.run(["git","config","user.email","test@example.invalid"],cwd=repo,check=True)
+            subprocess.run(["git","config","user.name","Test"],cwd=repo,check=True)
+            (repo/"src").mkdir(); (repo/"src/example.py").write_text("old\n")
+            subprocess.run(["git","add","."],cwd=repo,check=True)
+            subprocess.run(["git","commit","-qm","base"],cwd=repo,check=True)
             memory=EventMemory(Path(d)/"events.jsonl")
             engine=CodegenEngine(FakeGenerator(),FakeEvaluator(),memory,FakeReviewer())
-            result=engine.run("fix edge case",d,["pytest"],["unittest"])
+            result=engine.run("fix edge case",repo,["pytest"],["unittest"])
             self.assertEqual(result["promotion"],"HUMAN_REVIEW_REQUIRED")
             self.assertEqual(result["reports"][0]["peer_review"]["severity"],"high")
             self.assertTrue(any(e["type"]=="peer_review" for e in memory.events()))
