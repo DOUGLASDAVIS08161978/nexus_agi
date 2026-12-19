@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - integration/omega-research-iteration11
+      - integration/nexus-research-iteration14
   pull_request:
     branches:
       - main
