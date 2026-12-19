@@ -1,0 +1,30 @@
+name: OMEGA verification
+
+on:
+  push:
+    branches:
+      - research/iteration-17-verification
+  pull_request:
+    branches:
+      - main
+      - master
+      - research/self-improving-codegen-v2
+
+permissions:
+  contents: read
+
+jobs:
+  unit-and-static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python sources
+        run: python -m compileall -q .
+      - name: Run OMEGA unit tests
+        run: python -m unittest discover -s omega_codegen_v2/tests -v
+      - name: Verify codegen CLI wiring
+        run: python main.py --system codegen --help
