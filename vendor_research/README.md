@@ -15,3 +15,16 @@ A standard-library-only, clean-room package that adapts selected ideas from Goog
 Run: python -m unittest -v vendor_research.test_adapters
 
 See SOURCES.md for upstream links, observed licenses, and reuse boundaries.
+
+
+## Iteration 14 — bounded recursive evolution
+
+- `CandidateArchive` records bounded candidate lineage and validates parent references.
+- `Evaluation` binds per-task scores to a benchmark SHA-256 digest.
+- `compare_paired` requires identical task IDs and benchmark identity, then blocks protected-task regressions.
+- `approve_promotion` keeps eligibility separate from explicit human authorization.
+- Candidate proposals are inert metadata; no source mutation, shell, generated-code execution, or automatic deployment is provided.
+
+Run: `python -m unittest -v vendor_research.test_adapters vendor_research.test_recursive_evolution`.
+
+See [RESEARCH_INTAKE_ITERATION14.md](RESEARCH_INTAKE_ITERATION14.md) for the source survey, licensing notes and model-weight decision.
