@@ -168,6 +168,13 @@ def main() -> int:
                 print("  Running single demonstration instead...\n")
             import omega_asi  # noqa: F401
 
+        # ── OMEGA Codegen v2 ──────────────────────────────────────────────
+        elif args.system == "codegen":
+            _banner("OMEGA Self-Improving Code Generation v2")
+            sys.argv = ["omega-codegen", *passthrough]
+            from omega_codegen_v2.cli import main as codegen_main
+            return codegen_main()
+
         # ── ARIA ──────────────────────────────────────────────────────────
         elif args.system == "aria":
             print("  ⚠  ARIA requires Node.js  →  run: node aria.js")
