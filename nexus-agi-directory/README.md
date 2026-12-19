@@ -1,6 +1,18 @@
 Nexus AGI Directory
 Machine-readable API discovery for autonomous agents
 
+## Agent Recommendations
+
+The directory can infer capabilities from a natural-language goal and rank registered
+services with a deterministic, dependency-free scoring engine:
+
+```bash
+node server.js
+curl -X POST http://localhost:3000/api/v1/recommend \
+  -H "Content-Type: application/json" \
+  -d '{"goal":"Build a reasoning chat agent that returns JSON","limit":5}'
+```
+
 Updated 01/07/26
 
 ## 🚀 Now Available as an API Service!

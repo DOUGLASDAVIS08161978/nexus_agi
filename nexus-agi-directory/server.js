@@ -5,6 +5,7 @@ const fs = require('fs').promises;
 const path = require('path');
 const crypto = require('crypto');
 const { v4: uuidv4 } = require('uuid');
+const { analyzeGoal, rankServices } = require('./agi_directory_engine');
 require('dotenv').config();
 
 const app = express();
@@ -115,12 +116,53 @@ app.get('/api/v1/info', (req, res) => {
     endpoints: {
       directory: '/api/v1/directory',
       search: '/api/v1/search',
+      recommend: '/api/v1/recommend',
       pricing: '/api/v1/pricing',
       register: '/api/v1/register'
     },
     authentication: 'API Key (x-api-key header or api_key query parameter)',
     documentation: 'https://nexus-agi.com/docs'
   });
+});
+
+app.post('/api/v1/recommend', authenticateApiKey, dynamicRateLimiter, async (req, res) => {
+  try {
+    const goal = typeof req.body?.goal === 'string' ? req.body.goal.trim() : '';
+    if (!goal) {
+      return res.status(400).json({ error: 'A goal string is required' });
+    }
+
+    const limit = Math.min(Number(req.body.limit) || 10, 50);
+    const analysis = analyzeGoal(goal);
+    const requestedCapabilities = Array.isArray(req.body.capabilities)
+      ? req.body.capabilities
+      : [];
+
+    const filePath = path.join(__dirname, '.well-known', 'seeds-public.json');
+    const directory = JSON.parse(await fs.readFile(filePath, 'utf-8'));
+    const recommendations = rankServices(directory, goal, {
+      capabilities: requestedCapabilities,
+      limit
+    });
+
+    res.json({
+      meta: {
+        tier: req.tier,
+        timestamp: new Date().toISOString(),
+        count: recommendations.length
+      },
+      analysis,
+      recommendations: recommendations.map(result => ({
+        score: result.score,
+        matchedTerms: result.matchedTerms,
+        reasons: result.reasons,
+        service: result.service
+      }))
+    });
+  } catch (error) {
+    console.error('Error recommending services:', error);
+    res.status(500).json({ error: 'Recommendation failed' });
+  }
 });
 
 // Pricing tiers endpoint
@@ -315,12 +357,14 @@ app.use((req, res) => {
   });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`🚀 Nexus AGI Directory Service running on port ${PORT}`);
-  console.log(`📚 API Info: http://localhost:${PORT}/api/v1/info`);
-  console.log(`💰 Pricing: http://localhost:${PORT}/api/v1/pricing`);
-  console.log(`🔑 Register: POST http://localhost:${PORT}/api/v1/register`);
-});
+// Start server only when executed directly.
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Nexus AGI Directory Service running on port ${PORT}`);
+    console.log(`📚 API Info: http://localhost:${PORT}/api/v1/info`);
+    console.log(`💰 Pricing: http://localhost:${PORT}/api/v1/pricing`);
+    console.log(`🔑 Register: POST http://localhost:${PORT}/api/v1/register`);
+  });
+}
 
 module.exports = app;
