@@ -93,6 +93,7 @@ python main.py --help            # all systems and options
 ## Repository Structure
 
 ```
+ nexus-agi-directory/ Integrated Nexus AGI directory and Web3 systems
 emergence/          Core Lumina modules
   main.py (repo root)              Launcher — python main.py --status
   lumina_empathic_communicator.py  Affect signal and honest self-report
