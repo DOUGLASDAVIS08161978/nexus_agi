@@ -1,0 +1,26 @@
+name: OMEGA Research Integration
+
+on:
+  push:
+    branches:
+      - integration/omega-research-iteration11
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test-omega-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run OMEGA research tests
+        run: python -m unittest -v omega_research.test_research_vm
+      - name: Run existing ARIA integration tests
+        run: python -m unittest -v adaptive_agent.test_aria_integration
