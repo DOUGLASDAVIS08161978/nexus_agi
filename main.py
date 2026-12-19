@@ -74,7 +74,9 @@ def main() -> int:
     parser.add_argument("--version", action="version",
                         version="Nexus AGI System v5.0")
 
-    args, passthrough = parser.parse_known_args()\n    if passthrough and args.system != "codegen":\n        parser.error("unrecognized arguments: " + " ".join(passthrough))
+    args, passthrough = parser.parse_known_args()
+    if passthrough and args.system != "codegen":
+        parser.error("unrecognized arguments: " + " ".join(passthrough))
 
     try:
         # ── Status dashboard ───────────────────────────────────────────────
