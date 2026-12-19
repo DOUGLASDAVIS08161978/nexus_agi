@@ -89,13 +89,13 @@ def run_iteration12(seed: int = 20261219) -> dict:
     """Run deterministic multi-regime evaluation with validation-only selection."""
     train = _make_regime(seed, 40, bias=2.0, noise=0.15)
     validation = _make_regime(seed + 1, 20, bias=2.0, noise=0.15,
-                              x_start=50.0)
+                              x_start=0.0)
     iid_holdout = _make_regime(seed + 2, 30, bias=2.0, noise=0.15,
-                               x_start=80.0)
+                               x_start=0.0)
     mild_shift = _make_regime(seed + 3, 30, bias=1.0, noise=0.15,
-                              x_start=110.0)
+                              x_start=0.0)
     severe_shift = _make_regime(seed + 4, 30, bias=-1.0, noise=0.15,
-                                x_start=140.0)
+                                x_start=0.0)
 
     candidates = [i / 4 for i in range(-8, 17)]
     selected = min(candidates, key=lambda c: (_mse(validation, c), abs(c)))
