@@ -1,7 +1,7 @@
 # External AI/AGI research intake — Iteration 14
 
-Date: 2026-12-19  
-Target: Nexus AGI / OMEGA research package  
+Date: 2026-12-19
+Target: Nexus AGI / OMEGA research package
 Scope: targeted public-source reconnaissance, not an exhaustive scan of every repository.
 
 ## Selected sources and decisions

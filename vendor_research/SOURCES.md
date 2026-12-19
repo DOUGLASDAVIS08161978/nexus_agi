@@ -21,4 +21,3 @@ The adapters are original standard-library Python. The vector index is an educat
 | GEAR | https://github.com/rsi-gear/gear | Two-level harness optimization, benchmark feedback, candidate ranking, bounded budgets and retained variants | MIT | Added clean-room paired-evaluation and candidate-archive primitives; no upstream files copied. |
 | Hugging Face / Qwen | https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B | Language world-model approach for environment-state prediction across agent interaction domains | Apache-2.0 model card; weights are large and separate | Recorded as an optional future simulator. No model weights or remote code copied. |
 | GitLab | https://gitlab.com/radanliev/agentic-security-demos | Offline synthetic security exercises for tool authority, prompt injection, memory, provenance and evaluation | MIT | Used as test-design inspiration only; no demo code copied. |
-
