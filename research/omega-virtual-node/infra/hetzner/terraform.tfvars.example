@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars and edit these values.
+# The SSH public key is read locally by Terraform; the private key is never uploaded.
+ssh_public_key_path = "~/.ssh/id_ed25519.pub"
+ssh_source_cidrs    = ["203.0.113.10/32"]
+server_type         = "cx33"
+location            = "ash"
+enable_backups      = false
