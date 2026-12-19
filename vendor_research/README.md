@@ -28,3 +28,16 @@ See SOURCES.md for upstream links, observed licenses, and reuse boundaries.
 Run: `python -m unittest -v vendor_research.test_adapters vendor_research.test_recursive_evolution`.
 
 See [RESEARCH_INTAKE_ITERATION14.md](RESEARCH_INTAKE_ITERATION14.md) for the source survey, licensing notes and model-weight decision.
+
+
+## Iteration 15 — contextual memory and architecture feedback
+
+- `DependencyGraph` reports SCC/cycle counts, depth, fan-in/out, isolated nodes and edge density using bounded iterative graph analysis.
+- `ArchitectureBaseline` detects structural regressions against a captured snapshot.
+- `ContextualMemoryIndex` provides partition-scoped retrieval for repeated entities and changing facts.
+- `evaluate_memory` reports synthetic Recall@k and MRR; fixtures are not CAME-Bench data.
+- `frame_untrusted_memory` labels retrieved content as reference data; it is not a security boundary.
+
+Run: `python -m unittest -v vendor_research.test_adapters vendor_research.test_recursive_evolution vendor_research.test_iteration15`.
+
+See [RESEARCH_INTAKE_ITERATION15.md](RESEARCH_INTAKE_ITERATION15.md) for GitLab/Hugging Face findings, license review and reuse decisions.
