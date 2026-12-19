@@ -22,3 +22,10 @@ The adapters are original standard-library Python. The vector index is an educat
 | Hugging Face / Qwen | https://huggingface.co/Qwen/Qwen-AgentWorld-35B-A3B | Language world-model approach for environment-state prediction across agent interaction domains | Apache-2.0 model card; weights are large and separate | Recorded as an optional future simulator. No model weights or remote code copied. |
 | GitLab | https://gitlab.com/radanliev/agentic-security-demos | Offline synthetic security exercises for tool authority, prompt injection, memory, provenance and evaluation | MIT | Used as test-design inspiration only; no demo code copied. |
 
+
+| GitLab | https://gitlab.com/ncz-os/mnemos | Apache-2.0 | Persistent memory, bounded retrieval-weight rules, provenance and prompt-injection defenses | Clean-room context-scoped memory and untrusted-data framing; no upstream source copied. |
+| GitHub | https://github.com/sentrux/sentrux | MIT | Architecture graph metrics, baseline snapshots and structural regression gates | Clean-room dependency-graph analyzer and baseline comparator; no upstream Rust source copied. |
+| Hugging Face | https://huggingface.co/datasets/Seattleyrz/CAME-Bench | MIT dataset | Partitioned long-horizon memory benchmark schema and evaluation task families | Original synthetic context-interference fixtures only; no dataset rows or benchmark code copied. |
+| Hugging Face | https://huggingface.co/datasets/leeroy-jankins/OWASP-Agentic-AI-Threats | CC-BY-SA-4.0 | Agentic threat categories | Used as a research checklist only; no dataset contents copied. |
+| Hugging Face | https://huggingface.co/sai-org/dream-rsi-circle-packing | Apache-2.0 tag | Recursive self-improvement exploration artifact | Catalogued for later review; no code or weights copied. |
+
