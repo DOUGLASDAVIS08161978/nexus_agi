@@ -1,0 +1,19 @@
+# External research sources and reuse policy
+
+This package contains clean-room implementations of general design patterns. It does not copy source files, vendor dependencies, model weights, or proprietary assets from the projects below. Repository licenses apply to their respective upstream material; no license is treated as permission to relicense third-party code. Recheck each repository's component-level terms before any future code or model-weight import.
+
+| Organization | Repository | Ideas reviewed | Observed license | Decision |
+|---|---|---|---|---|
+| Google | https://github.com/google/adk-python | Typed agent workflows, graph execution, routing, retries, state, human confirmation, evaluation | Apache-2.0 | Independently implemented bounded DAG and approval gate; no ADK import. |
+| Google | https://github.com/google/langextract | Structured extraction with source-grounded evidence and provenance | Apache-2.0 | Added source/excerpt/confidence evidence records and content hashes; no LLM extraction dependency. |
+| Microsoft | https://github.com/microsoft/agent-framework | Sequential, concurrent, handoff and group orchestration | MIT | Used workflow patterns as design input; no framework runtime copied. |
+| Microsoft | https://github.com/microsoft/graphrag | Graph-based retrieval and knowledge-graph context | MIT; upstream README says largely maintenance mode | Added a bounded graph evidence retriever, not a full GraphRAG pipeline. |
+| Meta / Facebook Research | https://github.com/facebookresearch/faiss | Dense-vector similarity, cosine/dot-product retrieval, index tuning | MIT | Added exact cosine baseline; optional FAISS adapter is a future scale step. |
+| Meta | https://github.com/meta-llama/llama | Llama inference reference | Llama 2 Community License in this deprecated repository; newer releases have their own terms | No weights or inference code imported. |
+| Meta | https://github.com/meta-llama/PurpleLlama | LLM safety evaluation and input/output safeguards | Component-specific: MIT for evals/benchmarks; Llama Community terms for models | No PurpleLlama code/model assets imported; separate safety-eval integration needs component review. |
+
+## Survey limits
+
+This is a targeted survey of selected high-relevance public repositories, not an exhaustive audit of every repository owned by Google, Microsoft, or Meta. These organizations maintain thousands of repositories. Top-level README and license metadata were reviewed for the selected repositories; individual directories, bundled datasets, model weights, and transitive dependencies can carry different terms.
+
+The adapters are original standard-library Python. The vector index is an educational exact-search baseline, not FAISS performance. The graph retriever is lexical-seeded traversal, not full GraphRAG. The workflow runner is not ADK or Microsoft Agent Framework. No model weights are included. Model licenses, acceptable-use terms, access restrictions, and hardware requirements must be checked before any model integration.
