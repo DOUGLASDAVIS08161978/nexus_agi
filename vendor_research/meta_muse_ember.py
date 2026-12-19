@@ -20,8 +20,8 @@ class MuseEmberConfig:
 class MuseEmberClient:
     def __init__(self, api_key: str | None = None, config: MuseEmberConfig | None = None):
         self.config = config or MuseEmberConfig()
-        key = api_key if api_key is not None else os.environ.get("EMBER_API_KEY")
-        if not key or not key.strip(): raise MuseEmberError("Missing credential; set EMBER_API_KEY in a protected runtime secret store")
+        key = api_key if api_key is not None else os.environ.get("MODEL_API_KEY") or os.environ.get("EMBER_API_KEY")
+        if not key or not key.strip(): raise MuseEmberError("Missing credential; set MODEL_API_KEY (or EMBER_API_KEY) in a protected runtime secret store")
         self._key = key.strip()
     def generate(self, prompt: str, *, system: str | None = None, max_output_tokens: int = 1024) -> str:
         if not isinstance(prompt, str) or not prompt.strip(): raise ValueError("prompt must be non-empty")
