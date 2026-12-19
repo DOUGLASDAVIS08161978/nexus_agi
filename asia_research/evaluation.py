@@ -35,7 +35,7 @@ class CandidateRegistry:
     def list(self): return tuple(self._items.values())
 
 def normalize_text(value:str)->str:
-    return re.sub(r"\\s+"," ",value).strip().casefold()
+    return re.sub(r"\s+"," ",value).strip().casefold()
 
 def score_answer(case:BenchmarkCase,answer:str,policy:str="exact_reference")->dict:
     if not isinstance(answer,str): raise TypeError("answer must be text")
