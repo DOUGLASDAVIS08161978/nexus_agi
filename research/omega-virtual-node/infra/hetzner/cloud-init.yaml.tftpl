@@ -1,0 +1,51 @@
+#cloud-config
+package_update: true
+package_upgrade: true
+packages:
+  - ca-certificates
+  - curl
+  - git
+  - docker.io
+  - docker-compose-v2
+  - python3
+  - python3-venv
+  - python3-pip
+  - ufw
+  - fail2ban
+  - unattended-upgrades
+
+users:
+  - default
+  - name: ${admin_user}
+    gecos: OMEGA Node Administrator
+    shell: /bin/bash
+    groups: [sudo]
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${jsonencode(ssh_public_key)}
+  - name: ${omega_user}
+    gecos: OMEGA Research Workload
+    shell: /bin/bash
+    lock_passwd: true
+    groups: []
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-omega-hardening.conf
+    owner: root:root
+    permissions: '0644'
+    content: |
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PubkeyAuthentication yes
+
+runcmd:
+  - [systemctl, enable, --now, docker]
+  - [systemctl, enable, --now, fail2ban]
+  - [ufw, allow, OpenSSH]
+  - [ufw, --force, enable]
+  - [bash, -lc, 'install -d -o ${omega_user} -g ${omega_user} -m 0750 /opt/omega && for d in core agents memory research experiments models datasets evaluations logs backups sandbox; do install -d -o ${omega_user} -g ${omega_user} -m 0750 "/opt/omega/$d"; done']
+  - [systemctl, restart, ssh]
+
+final_message: "OMEGA base node initialized. Review cloud-init status and host security before deploying workloads."
