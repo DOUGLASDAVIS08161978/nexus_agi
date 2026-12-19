@@ -34,7 +34,7 @@ class CodegenV2Tests(unittest.TestCase):
     def test_memory_detects_full_tail_deletion(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"events.jsonl"; m=EventMemory(p); m.append("x",{"v":1}); m.append("y",{"v":2})
-            p.write_text(p.read_text().splitlines()[0]+"\\n")
+            p.write_text(p.read_text().splitlines()[0]+"\n")
             with self.assertRaises(IntegrityError): m.verify()
     def test_memory_missing_checkpoint_fails_closed(self):
         with tempfile.TemporaryDirectory() as d:
