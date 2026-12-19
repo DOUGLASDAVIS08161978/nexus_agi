@@ -141,25 +141,29 @@ class PatchPolicy:
         self.allowed=tuple(self._prefix(x) for x in allowed); self.protected=tuple(self._prefix(x) for x in protected)
     @staticmethod
     def _prefix(x):
-        x=x.replace("\\","/").strip("/")
+        x=x.replace("\\\\","/").strip("/")
         if not x or x.startswith(".") or ".." in x.split("/"): raise ValueError("invalid path prefix")
         return x
     def validate(self,patch):
         if not isinstance(patch,str) or not patch.strip() or len(patch.encode())>MAX_PATCH: raise PolicyError("empty or oversized patch")
         if "GIT binary patch" in patch or re.search(r"^(?:new file mode|old mode|new mode) 120000$",patch,re.M): raise PolicyError("binary or symlink patch rejected")
         if re.search(r"^(?:rename from|rename to|copy from|copy to) ",patch,re.M): raise PolicyError("rename/copy patch rejected")
+        if re.search(r"^Submodule ",patch,re.M): raise PolicyError("submodule changes rejected")
         paths=[]
         for line in patch.splitlines():
-            raw=line[6:] if line.startswith(("+++ b/","--- a/")) else ""
-            if not raw or raw=="/dev/null": continue
-            p=raw.replace("\\","/")
-            if p.startswith("/") or ".." in Path(p).parts or ".git" in Path(p).parts: raise PolicyError("unsafe patch path")
-            if not any(p==a or p.startswith(a+"/") for a in self.allowed): raise PolicyError(f"out-of-scope path: {p}")
-            if any(p==a or p.startswith(a+"/") for a in self.protected): raise PolicyError(f"protected path: {p}")
-            paths.append(p)
-        paths=sorted(set(paths))
-        if not paths or len(paths)>30: raise PolicyError("patch has no changes or too many files")
-        return paths
+            if line.startswith(("--- a/","+++ b/")):
+                p=line[6:].replace("\\\\","/")
+                if p=="/dev/null": continue
+                if p.startswith("/") or ".." in Path(p).parts or ".git" in Path(p).parts: raise PolicyError("unsafe patch path")
+                if not any(p==a or p.startswith(a+"/") for a in self.allowed): raise PolicyError(f"out-of-scope path: {p}")
+                if any(p==a or p.startswith(a+"/") for a in self.protected): raise PolicyError(f"protected path: {p}")
+                paths.append(p)
+        unique=sorted(set(paths))
+        if not unique or len(unique)>30: raise PolicyError("patch has no changes or too many files")
+        if len(paths)!=len(unique)*2 and not (len(paths)==1 and "/dev/null" in patch): raise PolicyError("malformed or mismatched diff headers")
+        for i in range(0,len(paths)-1,2):
+            if paths[i]!=paths[i+1]: raise PolicyError("diff source and destination paths must match")
+        return unique
 
 @dataclass
 class RunResult:
