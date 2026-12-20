@@ -10,6 +10,9 @@ groq
 # modules, and others).
 requests
 
+# Loads the project .env file for API configuration.
+python-dotenv
+
 # Only needed by IdentityJournal.analyze_growth() (lazy imports).
 # Uncomment if you use journal growth analysis:
 # nltk
