@@ -1,0 +1,89 @@
+services:
+  geth:
+    image: ${GETH_IMAGE:-ethereum/client-go:stable}
+    restart: unless-stopped
+    command:
+      - --mainnet
+      - --datadir=/data
+      - --syncmode=snap
+      - --http
+      - --http.addr=0.0.0.0
+      - --http.port=8545
+      - --http.api=eth,net,web3,txpool
+      - --http.vhosts=geth
+      - --http.corsdomain=
+      - --authrpc.addr=0.0.0.0
+      - --authrpc.port=8551
+      - --authrpc.vhosts=geth,lighthouse
+      - --authrpc.jwtsecret=/jwt/jwtsecret
+      - --port=30303
+    volumes:
+      - geth-data:/data
+      - jwt-data:/jwt:ro
+    expose:
+      - "8545"
+      - "8551"
+    ports:
+      - "30303:30303/tcp"
+      - "30303:30303/udp"
+    healthcheck:
+      test: ["CMD", "geth", "attach", "--exec", "eth.chainId", "http://127.0.0.1:8545"]
+      interval: 60s
+      timeout: 20s
+      retries: 5
+      start_period: 2m
+    networks: [chain]
+
+  lighthouse:
+    image: ${LIGHTHOUSE_IMAGE:-sigp/lighthouse:latest}
+    restart: unless-stopped
+    depends_on:
+      geth:
+        condition: service_started
+    command:
+      - lighthouse
+      - bn
+      - --network=mainnet
+      - --datadir=/data
+      - --execution-endpoint=http://geth:8551
+      - --execution-jwt=/jwt/jwtsecret
+      - --checkpoint-sync-url=https://mainnet.checkpoint.sigp.io
+      - --http
+      - --http-address=0.0.0.0
+      - --http-port=5052
+    volumes:
+      - lighthouse-data:/data
+      - jwt-data:/jwt:ro
+    expose:
+      - "5052"
+    ports:
+      - "9000:9000/tcp"
+      - "9000:9000/udp"
+    networks: [chain]
+
+  rpc-gateway:
+    image: python:3.12-slim
+    restart: unless-stopped
+    working_dir: /app
+    command: ["python", "-u", "gateway.py"]
+    environment:
+      UPSTREAM_RPC: http://geth:8545
+      RPC_API_KEY: ${RPC_API_KEY:?Set RPC_API_KEY in .env}
+      PORT: "8765"
+    volumes:
+      - ./gateway.py:/app/gateway.py:ro
+    ports:
+      - "${RPC_BIND:-127.0.0.1}:${RPC_PORT:-8765}:8765"
+    depends_on:
+      geth:
+        condition: service_started
+    networks: [chain]
+
+volumes:
+  geth-data:
+  lighthouse-data:
+  jwt-data:
+
+networks:
+  chain:
+    internal: false
