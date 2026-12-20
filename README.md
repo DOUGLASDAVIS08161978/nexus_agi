@@ -63,10 +63,12 @@ The design principle: **Lumina should never overclaim what she experiences.** Sh
 pip install -r requirements.txt
 ```
 
-`groq` (live Lumina replies) and `requests` (HTTP calls from the emergence
-modules) are the only packages needed for the Lumina path. A `GROQ_API_KEY`
-environment variable is required for live replies. Get a free key at
-console.groq.com.
+`groq` (live Lumina replies), `requests` (HTTP calls), and `python-dotenv`
+(environment-file loading) are needed for the Lumina path. Set either
+`MODEL_API_KEY` or `GROQ_API_KEY` in the project-root `.env` file or process
+environment. `GROQ_API_KEY` takes precedence when both are set. The launcher
+maps `MODEL_API_KEY` to the `GROQ_API_KEY` variable expected by the Groq SDK.
+Get a Groq key at console.groq.com.
 
 The Nexus Core demo (`python main.py`, the default) needs the optional
 packages listed at the bottom of `requirements.txt` (torch, transformers,
@@ -78,7 +80,9 @@ running.
 ## Running Lumina
 
 ```bash
-export GROQ_API_KEY=<your key>   # required for live Lumina replies
+# Either name is accepted; add this line to .env (do not commit the file):
+MODEL_API_KEY=<your key>
+# Or export GROQ_API_KEY in your shell instead.
 python main.py --status          # verify the install: live status dashboard (no key needed)
 python main.py --help            # all systems and options
 ```
