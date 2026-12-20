@@ -57,7 +57,7 @@ def main() -> int:
     )
     parser.add_argument(
         "--system",
-        choices=["nexus", "sentient", "earn", "omega", "aria", "pulse"],
+        choices=["nexus", "sentient", "earn", "omega", "aria", "pulse", "codegen"],
         default="nexus",
         help="Which system to run (default: nexus)",
     )
@@ -74,7 +74,9 @@ def main() -> int:
     parser.add_argument("--version", action="version",
                         version="Nexus AGI System v5.0")
 
-    args = parser.parse_args()
+    args, passthrough = parser.parse_known_args()
+    if passthrough and args.system != "codegen":
+        parser.error("unrecognized arguments: " + " ".join(passthrough))
 
     try:
         # ── Status dashboard ───────────────────────────────────────────────
@@ -165,6 +167,13 @@ def main() -> int:
                 print("  ⚠  OMEGA service mode not yet implemented.")
                 print("  Running single demonstration instead...\n")
             import omega_asi  # noqa: F401
+
+        # ── OMEGA Codegen v2 ──────────────────────────────────────────────
+        elif args.system == "codegen":
+            _banner("OMEGA Self-Improving Code Generation v2")
+            sys.argv = ["omega-codegen", *passthrough]
+            from omega_codegen_v2.cli import main as codegen_main
+            return codegen_main()
 
         # ── ARIA ──────────────────────────────────────────────────────────
         elif args.system == "aria":

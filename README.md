@@ -75,6 +75,20 @@ running.
 
 ---
 
+## OMEGA Self-Improving Code Generation v2
+
+The optional `omega_codegen_v2/` subsystem provides bounded candidate generation, persistent strategy learning, hash-chained memory, patch-scope enforcement, independent test execution in Docker, and an optional second-model reviewer. It returns candidate patches for human review; it does not self-promote or push changes.
+
+```bash
+python -m unittest discover -s omega_codegen_v2/tests -v
+python main.py --system codegen doctor --repo .
+python main.py --system codegen memory-verify --memory .omega/codegen.jsonl
+```
+
+See [omega_codegen_v2/README.md](omega_codegen_v2/README.md) for model, reviewer, and sandbox configuration. Actual execution requires a Docker-compatible Linux host and a pinned image digest.
+
+---
+
 ## Running Lumina
 
 ```bash
