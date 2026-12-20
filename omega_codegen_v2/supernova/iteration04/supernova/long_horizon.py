@@ -37,7 +37,7 @@ class RevisionLedger:
         previous = {o.task_id:o for o in self._revisions[-1].outcomes} if self._revisions else {}
         current = {o.task_id:o for o in result.outcomes}
         regressions = sorted(k for k, old in previous.items() if old.passed and k in current and not current[k].passed)
-        recoveries = sorted(k for k, new in current.items() if not previous.get(k, TaskOutcome(k, False)).passed and new.passed)
+        recoveries = sorted(k for k, new in current.items() if k in previous and not previous[k].passed and new.passed)
         retained = sorted(k for k, old in previous.items() if old.passed and current.get(k, TaskOutcome(k, False)).passed)
         pass_rate = sum(o.passed for o in result.outcomes)/len(result.outcomes) if result.outcomes else 0.0
         avg_duration = sum(o.duration_seconds for o in result.outcomes)/len(result.outcomes) if result.outcomes else 0.0
