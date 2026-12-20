@@ -1,7 +1,16 @@
 services:
+  jwt-init:
+    image: busybox:1.36
+    command: ["sh", "-c", "umask 077; test -s /jwt/jwtsecret || (head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \\n' > /jwt/jwtsecret); test -s /jwt/jwtsecret"]
+    volumes:
+      - jwt-data:/jwt
+
   geth:
     image: ${GETH_IMAGE:-ethereum/client-go:stable}
     restart: unless-stopped
+    depends_on:
+      jwt-init:
+        condition: service_completed_successfully
     command:
       - --mainnet
       - --datadir=/data
@@ -40,8 +49,9 @@ services:
     depends_on:
       geth:
         condition: service_started
+      jwt-init:
+        condition: service_completed_successfully
     command:
-      - lighthouse
       - bn
       - --network=mainnet
       - --datadir=/data
