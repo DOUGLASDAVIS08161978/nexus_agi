@@ -22,10 +22,46 @@ Usage:
 """
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
 NEXUS_ROOT = Path(__file__).parent
+
+
+def _configure_model_api_key() -> None:
+    """Load project .env and accept MODEL_API_KEY as a Groq-key alias.
+
+    An explicitly supplied GROQ_API_KEY takes precedence. MODEL_API_KEY is
+    copied into GROQ_API_KEY only when the latter is not already configured,
+    so existing Groq integrations continue to work unchanged.
+    """
+    env_file = NEXUS_ROOT / ".env"
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(dotenv_path=env_file, override=False)
+    except ImportError:
+        # Keep the launcher usable before optional dependencies are installed.
+        # This intentionally supports simple KEY=value .env entries only.
+        if env_file.is_file():
+            for raw_line in env_file.read_text(encoding="utf-8").splitlines():
+                line = raw_line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                key = key.strip()
+                value = value.strip().strip("\\\"").strip("'")
+                if key and key not in os.environ:
+                    os.environ[key] = value
+
+    if not os.environ.get("GROQ_API_KEY", "").strip():
+        model_key = os.environ.get("MODEL_API_KEY", "").strip()
+        if model_key:
+            os.environ["GROQ_API_KEY"] = model_key
+
+
+# Configure credentials before importing any subsystem that constructs Groq().
+_configure_model_api_key()
 
 BANNER = r"""
   ███╗   ██╗███████╗██╗  ██╗██╗   ██╗███████╗     █████╗  ██████╗ ██╗
