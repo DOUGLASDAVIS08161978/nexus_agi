@@ -1,0 +1,30 @@
+{
+  "note": "Faucets listed here are for valueless test networks only. Never send mainnet funds to claim a faucet reward.",
+  "ethereumSepolia": [
+    {
+      "name": "Alchemy Sepolia Faucet",
+      "url": "https://www.alchemy.com/faucets",
+      "network": "ethereum-sepolia",
+      "asset": "SepoliaETH",
+      "cooldown": "Check provider's current limit",
+      "officialDocs": "https://www.alchemy.com/docs/faucets"
+    },
+    {
+      "name": "Ethereum.org Sepolia faucet directory",
+      "url": "https://ethereum.org/en/developers/docs/networks/#sepolia",
+      "network": "ethereum-sepolia",
+      "asset": "SepoliaETH",
+      "cooldown": "Varies by provider"
+    }
+  ],
+  "bitcoinTest": [
+    {
+      "name": "Bitcoin Core regtest",
+      "url": "https://github.com/bitcoin/bitcoin",
+      "network": "bitcoin-signet",
+      "asset": "tBTC",
+      "note": "For local/regtest development, generate valueless coins only on a locally controlled regtest chain. This is not mainnet BTC."
+    }
+  ],
+  "mainnet": "No free mainnet ETH/BTC faucet is included. Treat offers requiring deposits, seed phrases, private keys, remote access, or upfront fees as scams."
+}
