@@ -1,0 +1,9 @@
+[project]
+name = "supernova-evolution"
+version = "0.1.0"
+requires-python = ">=3.10"
+description = "Evidence-gated multi-objective evolutionary archive"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
