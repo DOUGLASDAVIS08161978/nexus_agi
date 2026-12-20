@@ -1,66 +1,71 @@
 # SUPERNOVA — Self-hosted Ethereum Mainnet RPC
 
-This deployment runs an Ethereum execution client (Geth) plus a consensus client
-(Lighthouse). Post-Merge Ethereum requires both clients for a functioning,
-synchronized mainnet node.
+This deployment runs Geth (execution client) and Lighthouse (consensus client).
+Both are required for a synchronized post-Merge Ethereum mainnet node.
 
 ## Security model
 
-- Geth HTTP JSON-RPC is exposed only on the private Docker network.
-- The public host mapping for the gateway defaults to 127.0.0.1:8765.
-- The gateway requires a bearer API key.
-- Read methods are explicitly allowlisted.
-- The only write method is `eth_sendRawTransaction`, which accepts an already
-  signed transaction. No private keys are stored, unlocked, or used here.
-- Do not expose Geth's 8545/8551 or Lighthouse's 5052 ports to the public Internet.
-- For remote administration, use an SSH tunnel or a private VPN and firewall rules.
-- A compromised RPC key can submit signed transactions only if the caller already
-  possesses signed payloads; it cannot create signatures.
+- Geth HTTP JSON-RPC is private to the Docker network.
+- The authenticated gateway defaults to host loopback at 127.0.0.1:8765.
+- The gateway requires a bearer API key and uses an explicit method allowlist.
+- The only write method exposed is `eth_sendRawTransaction`. It submits an
+  already-signed transaction; this stack does not hold keys or sign transactions.
+- A successful write broadcasts to Ethereum mainnet and may incur real gas costs.
+  Keep transaction submission under a separate human-controlled workflow.
+- Never expose Geth 8545/8551 or Lighthouse 5052 directly to the Internet.
+- Use SSH/VPN for remote access. Do not put API keys in Git or logs.
 
 ## Start
 
-Requires Docker Engine and the Compose plugin, Linux x86-64/ARM64 supported by
-the selected upstream images, substantial persistent storage, and reliable
-bandwidth. Mainnet initial sync can take a long time and consume substantial disk.
+Requires Docker Engine + Compose, persistent storage, reliable bandwidth, and
+sufficient CPU/RAM. Mainnet initial synchronization can take substantial time
+and disk. Confirm current hardware and storage requirements against upstream
+Geth and Lighthouse documentation before provisioning.
 
 ```sh
 cp .env.example .env
-# Replace RPC_API_KEY with: openssl rand -hex 32
+# Set a unique key in .env, generated with:
+openssl rand -hex 32
+docker compose config
 docker compose up -d
 docker compose ps
-docker compose logs -f geth lighthouse rpc-gateway
+docker compose logs -f jwt-init geth lighthouse rpc-gateway
 ```
 
-From this directory, test the gateway:
+The `jwt-init` service creates a shared Engine API JWT secret before either
+client starts. Geth and Lighthouse mount that secret read-only.
+
+## Test the gateway
+
+Load the environment variable from the local .env file, then issue a read call:
 
 ```sh
-curl -s http://127.0.0.1:8765 \
+set -a
+. ./.env
+set +a
+curl -s http://127.0.0.1:${RPC_PORT:-8765} \
   -H "Authorization: Bearer $RPC_API_KEY" \
   -H 'Content-Type: application/json' \
   --data '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}'
 ```
 
-Expected chain ID is `0x1`. Check synchronization with `eth_syncing`; a
-node is not ready merely because its containers are running.
+Expected chain ID is `0x1`. Check `eth_syncing` and peer count before treating
+the node as ready. Running containers do not mean initial sync is complete.
 
 ## Remote access
 
-On a trusted workstation, create an SSH tunnel to the host:
+From a trusted workstation, create an SSH tunnel:
 ```sh
 ssh -L 8765:127.0.0.1:8765 USER@NODE_HOST
 ```
-Then use `http://127.0.0.1:8765` locally. Keep the bearer key in a secret
-manager or environment variable, never in Git.
+Use the local endpoint `http://127.0.0.1:8765` and the bearer key. Keep the key
+in a secret manager or environment variable.
 
-## Operational notes
+## Operations
 
-- Geth's execution database and Lighthouse's beacon database are separate
-  persistent Docker volumes.
-- Back up configuration and operational metadata; database backups require
-  client-aware procedures.
-- Monitor disk, memory, CPU, peer count, sync status, and client versions.
-- Pin tested image digests before production; floating tags are convenient for
-  development but are not reproducible deployments.
-- This is an RPC infrastructure layer, not an autonomous trading or wallet
-  system. Block events should feed bounded experiments and independent tests;
-  they must never directly authorize source-code deployment or asset transfers.
+- Geth and Lighthouse use separate persistent data volumes.
+- Monitor disk, memory, CPU, peers, sync status, and client versions.
+- Backups of live databases require client-aware procedures.
+- Pin tested image digests for reproducible production deployments.
+- Block events may queue bounded experiments; they must never directly authorize
+  code deployment, private-key use, or asset transfers.
